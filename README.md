@@ -1,3 +1,6 @@
+## Next Update: bisa rensosive mobile
+
+
 # Bob Chrismansyah — cinematic scroll portfolio
 
 Portfolio pribadi dengan tema gelap/terang, bahasa Indonesia/Inggris, command palette,
