@@ -473,7 +473,7 @@ Breakpoint utama:
 |---|---|
 | `< 640px` | Layout satu kolom, galeri 1 kolom, tombol wrap |
 | `640–767px` | Galeri 2 kolom; section lain satu kolom |
-| `768–1023px` | Grid konten `md` aktif; Cerita/Proyek tetap fallback statis; navbar masih mobile |
+| `768–1023px` | Grid konten `md` aktif; Cerita/Proyek memakai layout pinned/sticky; navbar masih mobile |
 | `≥ 1024px` | Navbar desktop, Hero 2 kolom, kontak 2 kolom, galeri 3 kolom |
 | `≥ 1280px` | Container maksimal `max-w-7xl` |
 
@@ -483,16 +483,24 @@ Perilaku khusus:
   dan tetap muat tanpa overflow.
 - Logo navbar boleh turun dua baris pada 320px.
 - Email kontak memakai `break-all` dan ukuran dasar `text-lg` agar tidak terpotong di 320px.
-- Cerita dan kartu proyek memakai versi statis di bawah 768px.
+- Cerita dan kartu proyek memakai versi statis di bawah 768px, dan juga saat tinggi
+  viewport ≤ 520px (landscape ponsel). Snapshot server juga memakai versi statis agar
+  ponsel tidak sempat merender layout pinned saat hidrasi.
+- Menu mobile dibatasi `max-height: calc(100dvh - 4rem)` dan bisa di-scroll, jadi semua
+  tautan tetap terjangkau di landscape.
+- Hero, body, halaman 404, dan panel sticky Cerita memakai `svh`, bukan `vh`, agar tidak
+  tertutup address bar iOS.
 - `section[id]` dan `footer[id]` punya `scroll-margin-top: 5rem` untuk navbar fixed.
 
-Matriks yang sudah diuji dengan Playwright Chromium (tanpa overflow dokumen/navbar):
+Matriks yang sudah diuji dengan Playwright (tanpa overflow dokumen/navbar):
 
-`1920×1080`, `1440×900`, `1366×768`, `1280×800`, `1024×768`, `820×1180`,
-`768×1024`, `430×932`, `390×844`, `375×667`, `360×800`, `320×568`, dan landscape `844×390`.
+- Chromium: `1920×1080`, `1440×900`, `1366×768`, `1280×800`, `1024×768`, `820×1180`,
+  `768×1024`, `430×932`, `390×844`, `375×667`, `360×800`, `320×568`, `851×393`, `844×390`.
+- WebKit: iPhone 13 `390×664`, iPhone SE `320×568`, iPhone 13 landscape `844×390`.
 
-Belum diuji otomatis di Safari/Firefox. Lakukan cek manual di kedua browser itu sebelum
-rilis besar, terutama untuk `text-glow`, `mix-blend-difference` pada cursor, dan video.
+WebKit diuji untuk metrik layout dan menu; screenshot penuh belum. Firefox belum diuji
+otomatis. Cek manual di keduanya sebelum rilis besar, terutama `text-glow`,
+`mix-blend-difference` pada cursor, dan video.
 
 ---
 
@@ -550,6 +558,7 @@ Deploy:
 | Cerita | Crossfade dipersempit agar dua judul bab tidak bertumpuk saat transisi | `StorySection.tsx` |
 | Hero | Warna hover huruf dipindah dari Motion ke CSS; memperbaiki huruf B/“ah” yang tertinggal warna lama setelah ganti tema | `TextEffects.tsx` |
 | Responsif | Email kontak diperkecil di layar sempit; audit 320–1920px | `Footer.tsx` |
+| Responsif lanjutan | Menu landscape bisa di-scroll, Cerita statis di viewport pendek, `svh` untuk iOS, snapshot server compact, indikator dev disembunyikan | `Navbar.tsx`, `useReducedMotion.ts`, `StorySection.tsx`, `Hero.tsx`, `app/layout.tsx`, `next.config.ts` |
 | Dokumentasi | Panduan proyek ini + pembaruan README | `docs/PROJECT_GUIDE.md`, `README.md` |
 
 Catatan bug hero: sebelumnya `whileHover` di `MagneticLetterText` menulis `color` inline.

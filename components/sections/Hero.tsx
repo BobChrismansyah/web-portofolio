@@ -25,7 +25,7 @@ export function Hero() {
   const badges = profile.skills.flatMap((s) => s.items).slice(0, 5);
 
   return (
-    <section id="hero" className="relative isolate flex min-h-screen items-center overflow-clip px-6 pb-20 pt-28">
+    <section id="hero" className="relative isolate flex min-h-svh items-center overflow-clip px-6 pb-20 pt-28">
       <InteractiveGrid />
       <div aria-hidden className="grid-dots absolute inset-0 opacity-20" />
       <div aria-hidden className="pointer-events-none absolute -right-40 top-1/4 h-[36rem] w-[36rem] rounded-full bg-accent/10 blur-[120px]" />

@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-screen overflow-x-clip bg-bg text-fg antialiased">
+      <body className="min-h-svh overflow-x-clip bg-bg text-fg antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
         <SiteProvider>
           <SmoothScrollProvider>

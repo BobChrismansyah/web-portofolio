@@ -96,7 +96,7 @@ export function Navbar() {
             <motion.nav id="mobile-menu" aria-label={t("mobileMenu")}
               initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.25 }}
-              className="absolute inset-x-0 top-full border-b border-line bg-bg px-5 py-6 lg:hidden">
+              className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-line bg-bg px-5 py-6 lg:hidden">
               <button type="button" onClick={() => { setOpen(false); setCommandOpen(true); }}
                 className="mb-4 flex w-full items-center justify-between rounded-xl border border-line px-4 py-3 text-sm text-muted hover:border-accent hover:text-accent">
                 <span className="flex items-center gap-2"><Search size={15} /> {t("cmdOpenShort")}</span>

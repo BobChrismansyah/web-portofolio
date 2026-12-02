@@ -5,7 +5,7 @@ import { useSite } from "@/components/providers/SiteProvider";
 export default function NotFound() {
   const { t } = useSite();
   return (
-    <div className="grid min-h-screen place-items-center px-6 text-center">
+    <div className="grid min-h-svh place-items-center px-6 text-center">
       <div>
         <p className="font-display text-7xl font-bold text-accent">404</p>
         <p className="mt-4 text-muted">{t("notFoundText")}</p>

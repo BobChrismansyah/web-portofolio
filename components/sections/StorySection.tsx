@@ -73,7 +73,7 @@ export function StorySection() {
 
   return (
     <section id="story" ref={ref} className="relative h-[400vh]" aria-label={t("storyAria")}>
-      <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden">
+      <div className="sticky top-0 flex h-svh w-full items-center overflow-hidden">
         <div className="mx-auto w-full max-w-7xl px-6">
           <div className="mb-10 flex items-center justify-between">
             <h2 className="flex items-center gap-3 text-xs tracking-[0.3em] text-muted">
