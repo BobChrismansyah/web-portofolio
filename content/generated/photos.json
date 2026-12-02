@@ -1,0 +1,305 @@
+{
+  "photos": [
+    {
+      "id": "bob-volunteer",
+      "original": "Bob-volunteer.jpg",
+      "width": 954,
+      "height": 1272,
+      "aspect": 0.75,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAVABADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAIBAwUG/8QAIBAAAgEEAgMBAAAAAAAAAAAAAQIDAAQFERIxEyFhMv/EABYBAQEBAAAAAAAAAAAAAAAAAAQCA//EAB0RAAICAQUAAAAAAAAAAAAAAAECAAMREjEzNIH/2gAMAwEAAhEDEQA/ALrDJcbZ4hGBJCoUe+/tauO4zokzzcGB/O+q4TGSTvkVdn3vvVTlfPBeEiZ1RvYG61dkNuNpSq4q1H2Lh2IvAPlPn3PkiJPVFFHfnih1zP/Z",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/bob-volunteer-640.webp",
+          "avif": "/media/photos/bob-volunteer-640.avif"
+        },
+        {
+          "width": 954,
+          "webp": "/media/photos/bob-volunteer-954.webp",
+          "avif": "/media/photos/bob-volunteer-954.avif"
+        }
+      ],
+      "alt": "Bob Chrismansyah memakai kacamata dan kaos oranye dengan lanyard crew di depan layar acara.",
+      "group": "community"
+    },
+    {
+      "id": "bob",
+      "original": "Bob.jpg",
+      "width": 6250,
+      "height": 6250,
+      "aspect": 1,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAQABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAMG/8QAIBAAAgEDBAMAAAAAAAAAAAAAAQIDAAQSBREhMRNRcf/EABQBAQAAAAAAAAAAAAAAAAAAAAP/xAAXEQADAQAAAAAAAAAAAAAAAAAAAREh/9oADAMBAAIRAxEAPwB9xPJJiiSY7nkj1V7fJFKs5fboms9NPL5DziB0aXp+oOWxcg/KHRXIf//Z",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/bob-640.webp",
+          "avif": "/media/photos/bob-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/bob-1280.webp",
+          "avif": "/media/photos/bob-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/bob-1920.webp",
+          "avif": "/media/photos/bob-1920.avif"
+        }
+      ],
+      "alt": "Potret Bob Chrismansyah di depan latar abu-abu mengenakan kemeja batik bermotif daun.",
+      "group": "portrait",
+      "hero": true
+    },
+    {
+      "id": "multimedia-2",
+      "original": "multimedia (2).JPG",
+      "width": 1040,
+      "height": 585,
+      "aspect": 1.7778,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAEG/8QAHxAAAgICAQUAAAAAAAAAAAAAAQMAAgQGERITMzRx/8QAFAEBAAAAAAAAAAAAAAAAAAAAAf/EABYRAQEBAAAAAAAAAAAAAAAAAAABEf/aAAwDAQACEQMRAD8Ambsqci/ZVQkVPPVCr2RlFMqxZ5IIBEzuH5z8jrenHRI//9k=",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/multimedia-2-640.webp",
+          "avif": "/media/photos/multimedia-2-640.avif"
+        },
+        {
+          "width": 1040,
+          "webp": "/media/photos/multimedia-2-1040.webp",
+          "avif": "/media/photos/multimedia-2-1040.avif"
+        }
+      ],
+      "alt": "Beberapa orang memakai masker bekerja di depan komputer dan monitor dalam ruangan berjendela kayu.",
+      "group": "multimedia"
+    },
+    {
+      "id": "multimedia",
+      "original": "multimedia.JPG",
+      "width": 6000,
+      "height": 3376,
+      "aspect": 1.7773,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAABAMF/8QAIBAAAQQBBAMAAAAAAAAAAAAAAwABAgQFITE0QWFxcv/EABQBAQAAAAAAAAAAAAAAAAAAAAH/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwA8ckKuOER2ZkffR+1j5LIPctOcuhOvCLjOYL2oXuST6dJf/9k=",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/multimedia-640.webp",
+          "avif": "/media/photos/multimedia-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/multimedia-1280.webp",
+          "avif": "/media/photos/multimedia-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/multimedia-1920.webp",
+          "avif": "/media/photos/multimedia-1920.avif"
+        }
+      ],
+      "alt": "Bob Chrismansyah memakai masker duduk di depan komputer dengan PC berlampu RGB.",
+      "group": "multimedia"
+    },
+    {
+      "id": "my-desk-setup-and-ready-for-wfh",
+      "original": "my desk setup and ready for WFH.jpg",
+      "width": 4032,
+      "height": 2268,
+      "aspect": 1.7778,
+      "takenAt": "2025-06-27T21:33:32.000Z",
+      "year": 2025,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFgABAQEAAAAAAAAAAAAAAAAAAwUG/8QAHhAAAQMEAwAAAAAAAAAAAAAAAQACAwQFERIhIjL/xAAVAQEBAAAAAAAAAAAAAAAAAAAAAv/EABcRAQEBAQAAAAAAAAAAAAAAAAERABL/2gAMAwEAAhEDEQA/AM/bqpkMMb+gfg7EoZLoGVD3DBBHBClnyiUwSZI9b//Z",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/my-desk-setup-and-ready-for-wfh-640.webp",
+          "avif": "/media/photos/my-desk-setup-and-ready-for-wfh-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/my-desk-setup-and-ready-for-wfh-1280.webp",
+          "avif": "/media/photos/my-desk-setup-and-ready-for-wfh-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/my-desk-setup-and-ready-for-wfh-1920.webp",
+          "avif": "/media/photos/my-desk-setup-and-ready-for-wfh-1920.avif"
+        }
+      ],
+      "alt": "Meja kerja dengan monitor melengkung, speaker, keyboard mekanik, dan cangkir di bawah cahaya biru.",
+      "group": "workspace"
+    },
+    {
+      "id": "setup-at-multimedia",
+      "original": "setup at multimedia.jpg",
+      "width": 4032,
+      "height": 2268,
+      "aspect": 1.7778,
+      "takenAt": "2026-09-07T14:09:57.000Z",
+      "year": 2026,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBf/EACQQAAECBAUFAAAAAAAAAAAAAAIAAQMEERIFFBUhMTRCUXGB/8QAFAEBAAAAAAAAAAAAAAAAAAAAAf/EABgRAAMBAQAAAAAAAAAAAAAAAAABEQIh/9oADAMBAAIRAxEAPwCHUAzTGezD2eUZYtdO1CyED8VbZljz/UF7S4/I/EPjg5dVP//Z",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/setup-at-multimedia-640.webp",
+          "avif": "/media/photos/setup-at-multimedia-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/setup-at-multimedia-1280.webp",
+          "avif": "/media/photos/setup-at-multimedia-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/setup-at-multimedia-1920.webp",
+          "avif": "/media/photos/setup-at-multimedia-1920.avif"
+        }
+      ],
+      "alt": "Meja studio multimedia dengan beberapa monitor, konsol mixer audio, keyboard, dan komputer.",
+      "group": "multimedia"
+    },
+    {
+      "id": "setup-at-work-multimedia",
+      "original": "setup at work multimedia.jpg",
+      "width": 4032,
+      "height": 2268,
+      "aspect": 1.7778,
+      "takenAt": "2026-02-24T14:46:05.000Z",
+      "year": 2026,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAQMEBv/EAB4QAAICAgIDAAAAAAAAAAAAAAECAAMRIQRBEjJx/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAARH/2gAMAwEAAhEDEQA/AMfRcFKhnbHcdanHtU+ORvRJ3IuhCPYfZJl1/9k=",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/setup-at-work-multimedia-640.webp",
+          "avif": "/media/photos/setup-at-work-multimedia-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/setup-at-work-multimedia-1280.webp",
+          "avif": "/media/photos/setup-at-work-multimedia-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/setup-at-work-multimedia-1920.webp",
+          "avif": "/media/photos/setup-at-work-multimedia-1920.avif"
+        }
+      ],
+      "alt": "Ruang kontrol multimedia dengan monitor, konsol mixer, dan jendela kaca.",
+      "group": "multimedia"
+    },
+    {
+      "id": "setup-at-work-multimediaa",
+      "original": "setup at work multimediaa.jpg",
+      "width": 4032,
+      "height": 2268,
+      "aspect": 1.7778,
+      "takenAt": "2026-04-04T10:51:19.000Z",
+      "year": 2026,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFwAAAwEAAAAAAAAAAAAAAAAAAgMEBv/EACEQAAAFAwUBAAAAAAAAAAAAAAABAgMEERIxISI0NXFC/8QAFQEBAQAAAAAAAAAAAAAAAAAAAgP/xAAWEQEBAQAAAAAAAAAAAAAAAAABAgD/2gAMAwEAAhEDEQA/AMxDsbaqlKtfqgc61Glt7F2rM8HkFD6svREzzj8Bo0ppVN//2Q==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/setup-at-work-multimediaa-640.webp",
+          "avif": "/media/photos/setup-at-work-multimediaa-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/setup-at-work-multimediaa-1280.webp",
+          "avif": "/media/photos/setup-at-work-multimediaa-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/setup-at-work-multimediaa-1920.webp",
+          "avif": "/media/photos/setup-at-work-multimediaa-1920.avif"
+        }
+      ],
+      "alt": "Ruang studio dengan beberapa monitor, konsol mixer, dan orang-orang yang sedang bekerja.",
+      "group": "multimedia"
+    },
+    {
+      "id": "volunteer",
+      "original": "volunteer.jpg",
+      "width": 3213,
+      "height": 1807,
+      "aspect": 1.7781,
+      "takenAt": "2026-11-22T06:26:54.000Z",
+      "year": 2026,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAJABADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAgT/xAAfEAACAwAABwAAAAAAAAAAAAABAwACBBIzQUJRccH/xAAVAQEBAAAAAAAAAAAAAAAAAAACA//EABgRAAMBAQAAAAAAAAAAAAAAAAABEQIS/9oADAMBAAIRAxEAPwB0a4K0LsDa5PXzBn37FVWkoHGO+WV5tvcR+yK26PlQ/9k=",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/volunteer-640.webp",
+          "avif": "/media/photos/volunteer-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/volunteer-1280.webp",
+          "avif": "/media/photos/volunteer-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/volunteer-1920.webp",
+          "avif": "/media/photos/volunteer-1920.avif"
+        }
+      ],
+      "alt": "Sejumlah orang berfoto bersama di depan gedung gereja putih dengan spanduk serah terima.",
+      "group": "community"
+    },
+    {
+      "id": "work-at-multimedia",
+      "original": "work at multimedia.jpg",
+      "width": 589,
+      "height": 786,
+      "aspect": 0.7494,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAVABADASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEBQb/xAAgEAABBAEFAQEAAAAAAAAAAAABAAIDBBEFEiEyQRQx/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGBEBAQEBAQAAAAAAAAAAAAAAAQACEVH/2gAMAwEAAhEDEQA/AGWdcZDa2h42tHIx6tDT9fqCdjXuA3DJJ8XIWWD7+ocCfxJuVJoJA4HLHchKOsiHtJWmkEnckhUyWZJaQDzktdwUISxsOl//2Q==",
+      "variants": [
+        {
+          "width": 589,
+          "webp": "/media/photos/work-at-multimedia-589.webp",
+          "avif": "/media/photos/work-at-multimedia-589.avif"
+        }
+      ],
+      "alt": "Beberapa orang berdiri di sekitar monitor komputer yang menampilkan layar hijau.",
+      "group": "multimedia"
+    },
+    {
+      "id": "work-multimedia-foh",
+      "original": "work multimedia FOH.jpg",
+      "width": 3024,
+      "height": 4032,
+      "aspect": 0.75,
+      "takenAt": "2025-03-22T23:43:04.000Z",
+      "year": 2025,
+      "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABALDA4MChAODQ4SERATGCgaGBYWGDEjJR0oOjM9PDkzODdASFxOQERXRTc4UG1RV19iZ2hnPk1xeXBkeFxlZ2P/2wBDARESEhgVGC8aGi9jQjhCY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2P/wAARCAAVABADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAAFBv/EACEQAAICAgEEAwAAAAAAAAAAAAECAwQAEQUSIUFRFDFC/8QAFQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAXEQEBAQEAAAAAAAAAAAAAAAAAATER/9oADAMBAAIRAxEAPwBz1K9KXTL+d6GBaH5yNIYiIy2lOZ8927ZiE5Z+32deMXx/MKtFIjshW7DzvDsDjnv2ZF6DK3T6BxPHztEGA7795ZYXFTX/2Q==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/work-multimedia-foh-640.webp",
+          "avif": "/media/photos/work-multimedia-foh-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/work-multimedia-foh-1280.webp",
+          "avif": "/media/photos/work-multimedia-foh-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/work-multimedia-foh-1920.webp",
+          "avif": "/media/photos/work-multimedia-foh-1920.avif"
+        }
+      ],
+      "alt": "Seorang pria mengoperasikan konsol mixer audio di depan beberapa monitor di ruang kontrol.",
+      "group": "multimedia"
+    }
+  ],
+  "failed": []
+}

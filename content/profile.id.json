@@ -1,0 +1,122 @@
+{
+  "name": "Bob Chrismansyah",
+  "role": "Lulusan Sistem Informasi — Administrasi Sistem, Cloud/Virtualisasi & Dukungan TI",
+  "summary": "Lulusan Sistem Informasi dari Universitas Hasanuddin dengan keahlian kuat dalam Administrasi Sistem, Cloud/Virtualisasi (Proxmox, Docker), dan operasional Dukungan TI. Terampil dalam pemecahan masalah perangkat keras dan lunak, konfigurasi jaringan, serta pemeliharaan sistem operasi (Linux & Windows). Memiliki rekam jejak dalam merancang lingkungan laboratorium yang aman dan mengelola infrastruktur teknis. Pemecah masalah yang teliti dengan kemampuan administratif dari kepemimpinan organisasi.",
+  "stats": [
+    { "label": "Tahun pengalaman", "value": 4 },
+    { "label": "Anggota aktif dikelola", "value": 100 },
+    { "label": "Acara tahunan besar didukung", "value": 15 },
+    { "label": "IPK", "value": 3.68 }
+  ],
+  "education": [
+    { "school": "Universitas Hasanuddin", "degree": "Sarjana Sistem Informasi", "start": "2020-09", "end": "2025-07", "notes": "IPK 3.68/4.00" },
+    { "school": "Bangkit Academy led by Google, GoTo, and Traveloka", "degree": "Peserta Program Pengembangan Sumber Daya Manusia — Machine Learning", "start": "2023-02", "end": "2023-07", "notes": "Menyelesaikan program ML intensif 6 bulan dengan menguasai Python, TensorFlow, deep learning, dan MLOps melalui proyek langsung." }
+  ],
+  "experience": [
+    {
+      "company": "PPGT Jemaat Bukit Tamalanrea",
+      "role": "Pengembang Website",
+      "start": "2021-02", "end": "2024-12",
+      "location": "Makassar, Indonesia",
+      "bullets": [
+        "Mengembangkan dan menerapkan infrastruktur web responsif menggunakan Bootstrap untuk menyajikan informasi komunitas.",
+        "Melakukan pemeliharaan website, pembaruan kode, dan troubleshooting teknis secara rutin untuk memastikan tidak ada downtime."
+      ]
+    },
+    {
+      "company": "Universitas Hasanuddin",
+      "role": "Perancang Laboratorium Virtual (Proyek Proxmox)",
+      "start": "2024-02", "end": "2025-06",
+      "location": "Makassar, Indonesia",
+      "bullets": [
+        "Merancang, membangun, dan merawat server laboratorium virtual berbasis Proxmox VE untuk pelatihan keamanan siber.",
+        "Mengonfigurasi dan mengelola akses pengguna, mesin virtual, serta jaringan jarak jauh yang aman menggunakan ZeroTier dan Cloudflare.",
+        "Memantau performa sistem dan menyelesaikan gangguan infrastruktur teknis menggunakan Docker dan Grafana."
+      ]
+    },
+    {
+      "company": "PPGT Jemaat Bukit Tamalanrea",
+      "role": "Wakil Sekretaris",
+      "start": "2022-11", "end": "2024-11",
+      "location": "Makassar, Indonesia",
+      "bullets": [
+        "Mengelola operasional administrasi menyeluruh dan menjaga akurasi basis data 100+ anggota aktif.",
+        "Mendukung perencanaan, koordinasi, dan pelaksanaan 15+ acara tahunan besar.",
+        "Memfasilitasi keterlibatan anggota dan program pengembangan kapasitas untuk menumbuhkan kepemimpinan serta soft skill anggota komunitas muda."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "virtual-cybersecurity-laboratory",
+      "title": "Perancang Laboratorium Virtual (Proyek Proxmox)",
+      "company": "Universitas Hasanuddin",
+      "period": "Feb 2024 — Jun 2025",
+      "summary": "Skripsi dan proyek tingkat lanjut di Universitas Hasanuddin yang berfokus pada perancangan dan penerapan infrastruktur virtualisasi yang tangguh dan skalabel untuk lingkungan teknis langsung.",
+      "highlights": [
+        "Merancang, membangun, dan merawat server laboratorium virtual berbasis Proxmox VE untuk pelatihan keamanan siber.",
+        "Mengonfigurasi dan mengelola akses pengguna, mesin virtual, serta jaringan jarak jauh yang aman menggunakan ZeroTier dan Cloudflare.",
+        "Memantau performa sistem dan menyelesaikan gangguan infrastruktur teknis menggunakan Docker dan Grafana."
+      ],
+      "tech": ["Proxmox VE", "ZeroTier", "Cloudflare", "Docker", "Grafana"],
+      "links": [],
+      "cover": "setup-at-multimedia",
+      "year": 2025
+    },
+    {
+      "slug": "ppgt-community-website",
+      "title": "Website Komunitas PPGT",
+      "company": "PPGT Jemaat Bukit Tamalanrea",
+      "period": "Feb 2021 — Des 2024",
+      "summary": "Website informasi komunitas responsif yang dibangun dengan Bootstrap, dirawat melalui pembaruan kode dan troubleshooting teknis rutin agar informasi publik tetap tersedia tanpa downtime.",
+      "highlights": [
+        "Mengembangkan dan menerapkan infrastruktur web responsif menggunakan Bootstrap untuk menyajikan informasi komunitas.",
+        "Melakukan pemeliharaan website, pembaruan kode, dan troubleshooting teknis secara rutin untuk memastikan tidak ada downtime."
+      ],
+      "tech": ["Bootstrap", "Web responsif"],
+      "links": [],
+      "cover": "multimedia",
+      "year": 2024
+    },
+    {
+      "slug": "bangkit-machine-learning",
+      "title": "Bangkit Academy — Proyek Machine Learning",
+      "company": "Bangkit Academy led by Google, GoTo, and Traveloka",
+      "period": "Feb 2023 — Jul 2023",
+      "summary": "Proyek machine learning end-to-end yang mencakup klasifikasi gambar, pemrosesan bahasa alami, dan analitik prediktif, dibangun selama program Bangkit Academy enam bulan.",
+      "highlights": [
+        "Menyelesaikan program ML intensif 6 bulan dengan menguasai Python, TensorFlow, deep learning, dan MLOps melalui proyek langsung.",
+        "Meraih sertifikasi industri di bidang Machine Learning dan Cloud Computing dengan kemahiran dalam framework AI/ML.",
+        "Mengembangkan proyek machine learning end-to-end termasuk model klasifikasi gambar, aplikasi NLP, dan solusi analitik prediktif."
+      ],
+      "tech": ["Python", "TensorFlow", "Keras", "scikit-learn", "NumPy"],
+      "links": [],
+      "cover": "my-desk-setup-and-ready-for-wfh",
+      "year": 2023
+    }
+  ],
+  "skills": [
+    { "group": "Infrastruktur & Virtualisasi", "items": ["Proxmox VE", "Docker", "ZeroTier", "Cloudflare", "Grafana"] },
+    { "group": "Sistem & Dukungan", "items": ["Linux", "Windows", "Troubleshooting perangkat keras dan lunak", "Konfigurasi jaringan", "Pemeliharaan sistem operasi"] },
+    { "group": "Machine Learning", "items": ["Python", "TensorFlow", "Keras", "NumPy", "scikit-learn", "Deep learning", "MLOps"] },
+    { "group": "Web", "items": ["Bootstrap"] }
+  ],
+  "certifications": [
+    { "name": "Bangkit 2023 Final Transcript", "issuer": "TODO: Isi data", "date": "2023", "url": "TODO: Isi data" },
+    { "name": "Structuring Machine Learning", "issuer": "TODO: Isi data", "date": "2023", "url": "TODO: Isi data" },
+    { "name": "Google IT Automation with Python", "issuer": "TODO: Isi data", "date": "2023", "url": "TODO: Isi data" },
+    { "name": "Developer TensorFlow Deep Learning", "issuer": "TODO: Isi data", "date": "2023", "url": "TODO: Isi data" },
+    { "name": "Google Data Analytics", "issuer": "TODO: Isi data", "date": "2023", "url": "TODO: Isi data" },
+    { "name": "Mathematics for Machine Learning", "issuer": "TODO: Isi data", "date": "2023", "url": "TODO: Isi data" },
+    { "name": "TensorFlow Data and Deployment", "issuer": "TODO: Isi data", "date": "2023", "url": "TODO: Isi data" }
+  ],
+  "languages": [{ "name": "TODO: Isi data", "level": "TODO: Isi data" }],
+  "contact": {
+    "email": "bobchrismansyah@gmail.com",
+    "location": "Makassar, Indonesia"
+  },
+  "socials": [
+    { "label": "LinkedIn", "url": "https://linkedin.com/bobchrismansyah" },
+    { "label": "GitHub", "url": "https://github.com/BobChrismansyah" }
+  ]
+}

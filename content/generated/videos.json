@@ -1,0 +1,18 @@
+{
+  "videos": [
+    {
+      "id": "work-as-audio-engineer",
+      "original": "work as audio engineer.MOV",
+      "loop": false,
+      "duration": 25.33,
+      "width": 608,
+      "height": 1080,
+      "mp4": "/media/videos/work-as-audio-engineer.mp4",
+      "webm": "/media/videos/work-as-audio-engineer.webm",
+      "poster": "/media/videos/work-as-audio-engineer-poster.jpg",
+      "sizeMB": 7.17,
+      "caption": "Work as audio engineer"
+    }
+  ],
+  "failed": []
+}
