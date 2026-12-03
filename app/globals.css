@@ -90,6 +90,40 @@ section[id], footer[id] { scroll-margin-top: 5rem; }
 
 .text-glow { text-shadow: 0 0 48px var(--glow); }
 
+/* Dolly zoom: two backdrop planes at different depths, both scaled by scroll progress
+   (--dolly 0→1) so they separate while the content — the subject — never changes size.
+   shortcut: flat planes approximate the vertigo effect; a true optical dolly zoom needs a
+   multi-plane scene with real per-element Z — upgrade by giving section media their own
+   translateZ inside a preserve-3d container. */
+.dolly-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1000px;
+  perspective-origin: 50% 45%;
+  display: none;
+}
+html[data-dollyzoom="on"] .dolly-zoom { display: block; }
+
+.dolly-zoom__grid,
+.dolly-zoom__glow {
+  position: absolute;
+  inset: -25%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.dolly-zoom__grid {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 34px 34px;
+  transform: translateZ(calc(var(--dolly, 0) * 320px));
+}
+.dolly-zoom__glow {
+  background: radial-gradient(45% 40% at 50% 40%, var(--glow), transparent 70%);
+  transform: translateZ(calc(var(--dolly, 0) * 140px));
+}
+
 /* Reduced motion: only the page-level smooth scrolling is turned off. Hover transitions stay on (they are not
    the kind of motion that causes discomfort). Big scroll effects are controlled in lib/useReducedMotion.ts. */
 @media (prefers-reduced-motion: reduce) {

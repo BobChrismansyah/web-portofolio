@@ -29,7 +29,11 @@ export function Navbar() {
   const { locale, setLocale, t, profile } = useSite();
   const pathname = usePathname();
   const onHome = pathname === "/";
-  useMotionValueEvent(scrollY, "change", (y) => setHidden(y > 200 && y > (scrollY.getPrevious() ?? 0)));
+  useMotionValueEvent(scrollY, "change", (y) => {
+    // Below lg the hamburger must stay reachable, so the bar never auto-hides on mobile.
+    const mobile = window.matchMedia("(max-width: 1023px)").matches;
+    setHidden(!mobile && y > 200 && y > (scrollY.getPrevious() ?? 0));
+  });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
@@ -55,7 +59,7 @@ export function Navbar() {
     <>
       <a href="#main" className="skip-link">{t("skip")}</a>
       <motion.header animate={{ y: hidden && !open && !reduce ? -100 : 0 }} transition={{ duration: 0.3 }}
-        className="fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/70 backdrop-blur-md">
+        className="fixed inset-x-0 top-0 z-40 touch-manipulation border-b border-line bg-bg/70 backdrop-blur-md">
         <nav aria-label={t("mainMenu")} className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5">
           <a href={onHome ? "#hero" : "/"} data-cursor="link" className="font-display text-base font-bold sm:text-lg">{profile.name}</a>
           <div className="hidden items-center gap-4 lg:flex">
@@ -86,7 +90,7 @@ export function Navbar() {
               className="hidden rounded-full border border-accent px-4 py-2 text-xs font-semibold text-accent xl:inline-flex">{t("navCta")}</a>
             <button type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? t("closeMenu") : t("openMenu")}
               onClick={() => setOpen((v) => !v)}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line lg:hidden">
+              className="grid h-11 w-11 place-items-center rounded-full border border-line lg:hidden">
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>

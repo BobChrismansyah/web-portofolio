@@ -31,6 +31,8 @@ dan kontak.
 - **Theme gelap/terang** — default gelap, disimpan di `localStorage`, diterapkan sebelum paint.
 - **Bilingual ID/EN** — konten lengkap dua bahasa, deteksi bahasa browser, toggle manual.
 - **Command palette** — `Ctrl/Cmd+K` untuk mencari bagian, proyek, dan aksi cepat.
+- **Dolly zoom mode** — efek kamera global: dua latar pada kedalaman berbeda digerakkan scroll;
+  toggle dari command palette, disimpan di `localStorage`, dipulihkan sebelum paint.
 - **Cerita scroll-pinned** — 4 bab dengan progress dan navigasi; fallback statis di layar kecil.
 - **Proyek sticky cards** — kartu bertumpuk saat scroll di desktop; normal di mobile.
 - **Galeri interaktif** — filter kategori, lightbox, video hover-play.
@@ -384,9 +386,10 @@ mengubah kode.
 | Smooth scroll | `SmoothScrollProvider.tsx` | Lenis + update ScrollTrigger |
 | Progress bar | `ScrollProgress.tsx` | Skala horizontal mengikuti scroll |
 | Cursor kustom | `CustomCursor.tsx` | Hanya pointer presisi; label `data-cursor` |
-| Navbar | `Navbar.tsx` | Sembunyi saat scroll ke bawah; section aktif via IntersectionObserver |
+| Navbar | `Navbar.tsx` | Sembunyi saat scroll ke bawah hanya di ≥1024px; section aktif via IntersectionObserver |
 | Toggle tema/bahasa | Navbar | `toggleTheme()` / `setLocale()` |
-| Command palette | `CommandPalette.tsx` | `Ctrl/Cmd+K`, cari section/proyek, aksi tema/bahasa/email/CV |
+| Command palette | `CommandPalette.tsx` | `Ctrl/Cmd+K`, cari section/proyek, aksi tema/dolly zoom/bahasa/email/CV |
+| Dolly zoom | `DollyZoom.tsx`, `lib/dollyzoom.ts` | Dua latar `translateZ` digerakkan variabel `--dolly` (scroll 0→1); konten tetap ukuran |
 | Hero | `Hero.tsx` | Grid interaktif, foto parallax/tilt, badge bisa digeser |
 | Nama hero | `TextEffects.tsx` | Huruf terangkat saat hover; warna hover memakai class CSS |
 | Cerita | `StorySection.tsx` | 4 bab pinned di desktop; daftar statis di `<768px` |
@@ -491,6 +494,10 @@ Perilaku khusus:
 - Hero, body, halaman 404, dan panel sticky Cerita memakai `svh`, bukan `vh`, agar tidak
   tertutup address bar iOS.
 - `section[id]` dan `footer[id]` punya `scroll-margin-top: 5rem` untuk navbar fixed.
+- Navbar tidak pernah auto-hide di bawah 1024px, jadi tombol menu selalu bisa di-tap;
+  auto-hide saat scroll ke bawah tetap berlaku di desktop. Tombol hamburger 44px.
+- Interaksi tap nyata (buka menu → tap link → buka menu lagi → tap link terakhir) diuji
+  pada 320, 390, 844, dan 851px: header tetap `top: 0`, tanpa overflow horizontal.
 
 Matriks yang sudah diuji dengan Playwright (tanpa overflow dokumen/navbar):
 
@@ -531,7 +538,8 @@ Checklist manual sebelum deploy:
 - [ ] Filter galeri, buka lightbox, navigasi panah/Escape, mainkan video.
 - [ ] Salin email di kontak dan cek feedback "Tersalin/Copied".
 - [ ] Jam kontak berjalan dan sesuai WITA.
-- [ ] Menu mobile, Escape, dan tautan anchor.
+- [ ] Menu mobile, Escape, dan tautan anchor; navbar tetap terlihat setelah tap link.
+- [ ] Mode dolly zoom via `Ctrl/Cmd+K`: aktif, bertahan setelah reload, tidak menutupi lightbox/menu.
 - [ ] Tidak ada overflow horizontal pada 320px dan 768px.
 - [ ] Tidak ada error console.
 - [ ] Ganti CV dan cek file terunduh.
@@ -559,6 +567,8 @@ Deploy:
 | Hero | Warna hover huruf dipindah dari Motion ke CSS; memperbaiki huruf B/“ah” yang tertinggal warna lama setelah ganti tema | `TextEffects.tsx` |
 | Responsif | Email kontak diperkecil di layar sempit; audit 320–1920px | `Footer.tsx` |
 | Responsif lanjutan | Menu landscape bisa di-scroll, Cerita statis di viewport pendek, `svh` untuk iOS, snapshot server compact, indikator dev disembunyikan | `Navbar.tsx`, `useReducedMotion.ts`, `StorySection.tsx`, `Hero.tsx`, `app/layout.tsx`, `next.config.ts` |
+| Navbar mobile | Auto-hide dimatikan di bawah 1024px agar hamburger selalu terjangkau; target sentuh 44px | `Navbar.tsx` |
+| Dolly zoom | Mode efek kamera global: dua latar `translateZ` digerakkan `--dolly`, toggle di command palette, dipulihkan sebelum paint, persist di `localStorage` | `DollyZoom.tsx`, `lib/dollyzoom.ts`, `app/globals.css`, `app/layout.tsx`, `CommandPalette.tsx`, `lib/i18n.ts` |
 | Dokumentasi | Panduan proyek ini + pembaruan README | `docs/PROJECT_GUIDE.md`, `README.md` |
 
 Catatan bug hero: sebelumnya `whileHover` di `MagneticLetterText` menulis `color` inline.

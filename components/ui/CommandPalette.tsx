@@ -4,12 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import {
-  BarChart3, BookOpen, Briefcase, Check, Copy, Download, FolderKanban,
+  Aperture, BarChart3, BookOpen, Briefcase, Check, Copy, Download, FolderKanban,
   Home, Images, Languages, Mail, Search, SunMoon, X,
 } from "lucide-react";
 import { useSite } from "@/components/providers/SiteProvider";
 import { setCommandOpen, useCommandOpen } from "@/lib/command";
 import { toggleTheme } from "@/lib/theme";
+import { toggleDollyZoom, useDollyZoom } from "@/lib/dollyzoom";
 import type { MessageKey } from "@/lib/i18n";
 
 type Group = "sections" | "projects" | "actions";
@@ -31,6 +32,7 @@ export function CommandPalette() {
   const [active, setActive] = useState(0);
   const [copied, setCopied] = useState(false);
   const { locale, setLocale, profile, t } = useSite();
+  const dolly = useDollyZoom();
   const router = useRouter();
   const pathname = usePathname();
   const lenis = useLenis();
@@ -112,6 +114,10 @@ export function CommandPalette() {
     {
       id: "theme", group: "actions", label: t("cmdTheme"), icon: <SunMoon size={15} />,
       run: () => { toggleTheme(); close(); },
+    },
+    {
+      id: "dolly", group: "actions", label: t("cmdDollyZoom"), hint: dolly ? "ON" : "OFF",
+      icon: <Aperture size={15} />, run: () => { toggleDollyZoom(); close(); },
     },
     {
       id: "locale", group: "actions", label: locale === "id" ? t("langToEn") : t("langToId"),
