@@ -1,6 +1,165 @@
 {
   "photos": [
     {
+      "id": "story-bangkit",
+      "original": "dokumentasi bangkit academy.jpg",
+      "width": 1280,
+      "height": 463,
+      "aspect": 2.7646,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAQCdASoQAAYABABoJQAB8SGRuYdAAAD944VU0oLFDc1PMzMXmWdL7hIu1Nse8ppgXNnVqzlS/P5RASFVGj6zLbC5QJBXUqis5d9lWH8AAA==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/story-bangkit-640.webp",
+          "avif": "/media/photos/story-bangkit-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/story-bangkit-1280.webp",
+          "avif": "/media/photos/story-bangkit-1280.avif"
+        }
+      ],
+      "alt": "Tangkapan layar sesi daring Bangkit Academy bersama peserta dan mentor.",
+      "group": "community"
+    },
+    {
+      "id": "story-vice-secretary",
+      "original": "vice secretary.png",
+      "width": 1256,
+      "height": 940,
+      "aspect": 1.3362,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAwABABoJZwAAueAgTi4AAD+8j2pGTYwJiMSPhZHreqJSYf6akL8pKdu/y4X3FU/aTFHfHAAAA==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/story-vice-secretary-640.webp",
+          "avif": "/media/photos/story-vice-secretary-640.avif"
+        },
+        {
+          "width": 1256,
+          "webp": "/media/photos/story-vice-secretary-1256.webp",
+          "avif": "/media/photos/story-vice-secretary-1256.avif"
+        }
+      ],
+      "alt": "Halaman Pengurus PPGT Jemaat Bukit Tamalanrea yang menampilkan Bob sebagai Wakil Sekretaris.",
+      "group": "community"
+    },
+    {
+      "id": "story-virtual-lab",
+      "original": "virtual laboratory designer (proxmox project).jpg",
+      "width": 1678,
+      "height": 1048,
+      "aspect": 1.6011,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAoABABoJQAAU7VJMBzAAP7pUW5y1uf4EO3SsGZltqZX++BQLSV7LlPi5M3VkAA=",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/story-virtual-lab-640.webp",
+          "avif": "/media/photos/story-virtual-lab-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/story-virtual-lab-1280.webp",
+          "avif": "/media/photos/story-virtual-lab-1280.avif"
+        },
+        {
+          "width": 1678,
+          "webp": "/media/photos/story-virtual-lab-1678.webp",
+          "avif": "/media/photos/story-virtual-lab-1678.avif"
+        }
+      ],
+      "alt": "Dasbor Proxmox VE lab virtual yang menjalankan banyak VM Ubuntu dan Kali Linux.",
+      "group": "workspace"
+    },
+    {
+      "id": "work-bangkit",
+      "original": "bangkit academy machine learning projects.png",
+      "width": 1600,
+      "height": 979,
+      "aspect": 1.6343,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACQAQCdASoQAAoABABoJZWDrRgAiwAA/u+jLM70KMAa5sNUNbiq4AAA",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/work-bangkit-640.webp",
+          "avif": "/media/photos/work-bangkit-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/work-bangkit-1280.webp",
+          "avif": "/media/photos/work-bangkit-1280.avif"
+        },
+        {
+          "width": 1600,
+          "webp": "/media/photos/work-bangkit-1600.webp",
+          "avif": "/media/photos/work-bangkit-1600.avif"
+        }
+      ],
+      "alt": "Halaman GitHub proyek SIBACA tim C23-PC712 beserta daftar anggota.",
+      "group": "workspace"
+    },
+    {
+      "id": "work-ppgt-website",
+      "original": "ppgt community website.png",
+      "width": 1254,
+      "height": 961,
+      "aspect": 1.3049,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAwABABoJZwAAucXZNLOuAD6EF4nl5wurU/TFZSnYquzU0Q9CkPrz7hKh4iTAQb2E4AA",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/work-ppgt-website-640.webp",
+          "avif": "/media/photos/work-ppgt-website-640.avif"
+        },
+        {
+          "width": 1254,
+          "webp": "/media/photos/work-ppgt-website-1254.webp",
+          "avif": "/media/photos/work-ppgt-website-1254.avif"
+        }
+      ],
+      "alt": "Beranda situs PPGT JBT dengan foto pengurus 2020–2022.",
+      "group": "community"
+    },
+    {
+      "id": "work-virtual-lab",
+      "original": "virtual laboratory project.png",
+      "width": 6858,
+      "height": 4275,
+      "aspect": 1.6042,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRkYBAABXRUJQVlA4WAoAAAAQAAAADwAACQAAQUxQSKAAAAABgGNt2/Hoef/Ytm07XapsIF0ytm1WLrOGaW1UWoGnmk6r8CIiIgmxyZUiCBI5ABCs719fb3qBanYZPA4LENa2jod4Yn9MxeWQkg8O2IR/BPv+BpFpZVxWXegXV5faE1+3DAVeL33bL3XH6d1m8uuKOCTgAHw2RHr4DuvixiwYYmDqCKPUmfG0fU2BDQYbX2Xx5zOhu0cIIkgmKoguJ8ECVlA4IIAAAAAwAgCdASoQAAoABABoJbACdAYsPnxxA4MhQAD+0KhEgTX8me9nbZPX+NraREyPxXnrBU9DFB9jae/CPXVmtWzrhf/Rn4OKPk3OCINtmD38HTCzwxqg+sUBxH0Kxt+BuSuE6lqYVhgUL/0ConbaIStHaxE3uGr3u0EpgwEp9e4AAA==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/work-virtual-lab-640.webp",
+          "avif": "/media/photos/work-virtual-lab-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/work-virtual-lab-1280.webp",
+          "avif": "/media/photos/work-virtual-lab-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/work-virtual-lab-1920.webp",
+          "avif": "/media/photos/work-virtual-lab-1920.avif"
+        }
+      ],
+      "alt": "Diagram topologi lab virtual Proxmox dengan Cloudflare, router, switch, dan klien.",
+      "group": "workspace"
+    },
+    {
       "id": "bob-volunteer",
       "original": "Bob-volunteer.jpg",
       "width": 954,

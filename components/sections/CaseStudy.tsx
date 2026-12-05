@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useSite } from "@/components/providers/SiteProvider";
-import { photo, webp } from "@/lib/media";
+import { photo, caseStudyPhoto, webp } from "@/lib/media";
 import { Reveal } from "@/components/motion/Reveal";
 
 export function CaseStudy({ slug }: { slug: string }) {
@@ -14,6 +14,10 @@ export function CaseStudy({ slug }: { slug: string }) {
   const next = profile.projects[(index + 1) % profile.projects.length];
   const cover = photo(project.cover);
   const nextCover = photo(next.cover);
+  const gallery = project.gallery.flatMap((id) => {
+    const shot = caseStudyPhoto(id);
+    return shot ? [shot] : [];
+  });
 
   return (
     <article className="mx-auto max-w-4xl px-6 pb-32 pt-28">
@@ -39,15 +43,15 @@ export function CaseStudy({ slug }: { slug: string }) {
 
       <Reveal className="mt-12 grid gap-8 border-y border-line py-8 sm:grid-cols-3">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.25em] text-muted">{t("caseOrg")}</p>
+          <p className="text-[11px] uppercase tracking-[0.25em] text-muted">{t("caseOrg")}</p>
           <p className="mt-2 text-sm">{project.company}</p>
         </div>
         <div>
-          <p className="text-[10px] uppercase tracking-[0.25em] text-muted">{t("casePeriod")}</p>
+          <p className="text-[11px] uppercase tracking-[0.25em] text-muted">{t("casePeriod")}</p>
           <p className="mt-2 text-sm">{project.period}</p>
         </div>
         <div>
-          <p className="text-[10px] uppercase tracking-[0.25em] text-muted">{t("caseYear")}</p>
+          <p className="text-[11px] uppercase tracking-[0.25em] text-muted">{t("caseYear")}</p>
           <p className="mt-2 text-sm">{project.year}</p>
         </div>
       </Reveal>
@@ -67,6 +71,22 @@ export function CaseStudy({ slug }: { slug: string }) {
         </ul>
       </Reveal>
 
+      {gallery.length > 0 && (
+        <Reveal className="mt-16">
+          <h2 className="text-xs uppercase tracking-[0.3em] text-accent">{t("caseGallery")}</h2>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {gallery.map((shot) => (
+              <figure key={shot.id} className="overflow-hidden rounded-2xl border border-line bg-surface">
+                <Image src={webp(shot, 1280)} alt={shot.alt} width={1280} height={Math.round(1280 / shot.aspect)}
+                  placeholder="blur" blurDataURL={shot.blurDataURL} sizes="(max-width:640px) 100vw, 440px"
+                  className="h-auto w-full" />
+                <figcaption className="px-4 py-3 text-xs leading-relaxed text-muted">{shot.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Reveal>
+      )}
+
       <Reveal className="mt-16 rounded-3xl border border-line bg-surface p-8 md:p-10">
         <p className="text-xs uppercase tracking-[0.3em] text-accent">{t("caseInterest")}</p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-6">
@@ -81,7 +101,7 @@ export function CaseStudy({ slug }: { slug: string }) {
       <Link href={`/projects/${next.slug}`} data-cursor="view" data-cursor-text={t("caseView")}
         className="group mt-16 flex items-center justify-between gap-6 rounded-3xl border border-line p-6 hover:border-accent/50">
         <div>
-          <p className="text-[10px] uppercase tracking-[0.25em] text-muted">{t("caseNext")}</p>
+          <p className="text-[11px] uppercase tracking-[0.25em] text-muted">{t("caseNext")}</p>
           <p className="mt-2 font-display text-2xl font-semibold group-hover:text-accent">{next.title}</p>
         </div>
         {nextCover && (

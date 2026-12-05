@@ -1,0 +1,180 @@
+{
+  "photos": [
+    {
+      "id": "case-vlab-stress",
+      "original": "Proses pengujian stress Pada VM di Proxmox.jpg",
+      "width": 2558,
+      "height": 1078,
+      "aspect": 2.3729,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoQAAcABABoJZwAAu0d3YbK0AD+7IUafXR0Xwn9zACgAA==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/case-vlab-stress-640.webp",
+          "avif": "/media/photos/case-vlab-stress-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/case-vlab-stress-1280.webp",
+          "avif": "/media/photos/case-vlab-stress-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/photos/case-vlab-stress-1920.webp",
+          "avif": "/media/photos/case-vlab-stress-1920.avif"
+        }
+      ],
+      "alt": "Pengujian stress pada VM Ubuntu melalui konsol Proxmox dan dasbor Grafana."
+    },
+    {
+      "id": "case-vlab-dashboard",
+      "original": "dashboard influx DB dan raw data.png",
+      "width": 1912,
+      "height": 880,
+      "aspect": 2.1727,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAcABABoJQAAXUxjSu4AAP7xRW0MjVQPmEaJBaQtw6bqF5ufAAAA",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/case-vlab-dashboard-640.webp",
+          "avif": "/media/photos/case-vlab-dashboard-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/case-vlab-dashboard-1280.webp",
+          "avif": "/media/photos/case-vlab-dashboard-1280.avif"
+        },
+        {
+          "width": 1912,
+          "webp": "/media/photos/case-vlab-dashboard-1912.webp",
+          "avif": "/media/photos/case-vlab-dashboard-1912.avif"
+        }
+      ],
+      "alt": "Dasbor InfluxDB menampilkan data mentah monitoring server lab."
+    },
+    {
+      "id": "case-vlab-cpu-stress",
+      "original": "Penggunaan CPU menjalankan VM UBUNTU SERVER  yang dites mnggunakna Stress.jpg",
+      "width": 1251,
+      "height": 541,
+      "aspect": 2.3124,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABQAQCdASoQAAcABABoJZwABAAAAP7wWKAjLgwMx5xYFuKAAAA=",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/case-vlab-cpu-stress-640.webp",
+          "avif": "/media/photos/case-vlab-cpu-stress-640.avif"
+        },
+        {
+          "width": 1251,
+          "webp": "/media/photos/case-vlab-cpu-stress-1251.webp",
+          "avif": "/media/photos/case-vlab-cpu-stress-1251.avif"
+        }
+      ],
+      "alt": "Grafik CPU host naik saat VM Ubuntu diuji dengan stress test."
+    },
+    {
+      "id": "case-vlab-cpu-ram",
+      "original": "Penggunaan CPU DAN RAM keadaan PROXMOX. menjalankan UBUNTU 7 SERVER ONLYjpg.jpg",
+      "width": 1501,
+      "height": 477,
+      "aspect": 3.1468,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAAAwAQCdASoQAAUABABoJZwAA3AA/vA5khmAwYcMxXMlwgAA",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/case-vlab-cpu-ram-640.webp",
+          "avif": "/media/photos/case-vlab-cpu-ram-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/photos/case-vlab-cpu-ram-1280.webp",
+          "avif": "/media/photos/case-vlab-cpu-ram-1280.avif"
+        },
+        {
+          "width": 1501,
+          "webp": "/media/photos/case-vlab-cpu-ram-1501.webp",
+          "avif": "/media/photos/case-vlab-cpu-ram-1501.avif"
+        }
+      ],
+      "alt": "Grafik penggunaan CPU dan RAM Proxmox saat tujuh VM Ubuntu server berjalan."
+    },
+    {
+      "id": "case-vlab-ram-host",
+      "original": "Penggunaan RAM HOST menjalankan 5 ubuntu server dan Ubuntu GUI 7 .jpg",
+      "width": 663,
+      "height": 400,
+      "aspect": 1.6575,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAACwAQCdASoQAAoABABoJZwAAudLpg+AAP7wzJ4MY+k2bJAgAAA=",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/case-vlab-ram-host-640.webp",
+          "avif": "/media/photos/case-vlab-ram-host-640.avif"
+        },
+        {
+          "width": 663,
+          "webp": "/media/photos/case-vlab-ram-host-663.webp",
+          "avif": "/media/photos/case-vlab-ram-host-663.avif"
+        }
+      ],
+      "alt": "Penggunaan RAM host saat lima Ubuntu server dan Ubuntu GUI berjalan."
+    },
+    {
+      "id": "case-vlab-memory",
+      "original": "peningkatan_penggunaan_memory_proxmox_jika_semua_mesin_dinyalakan.png",
+      "width": 927,
+      "height": 516,
+      "aspect": 1.7965,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAACwAQCdASoQAAkABABoJaQAAudLVP4AAP7wzHvy/XCAAA==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/case-vlab-memory-640.webp",
+          "avif": "/media/photos/case-vlab-memory-640.avif"
+        },
+        {
+          "width": 927,
+          "webp": "/media/photos/case-vlab-memory-927.webp",
+          "avif": "/media/photos/case-vlab-memory-927.avif"
+        }
+      ],
+      "alt": "Peningkatan memori Proxmox saat seluruh mesin virtual dinyalakan."
+    },
+    {
+      "id": "case-ppgt-pengurus-2022",
+      "original": "Screenshot 2026-12-05 222837.png",
+      "width": 1253,
+      "height": 946,
+      "aspect": 1.3245,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAQCdASoQAAwABABoJZQAAdF7L0gA/kjvV164u7xJOPvOs9V475eBnfP5eOzhrS2Jb+/CN3qkOAAA",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/photos/case-ppgt-pengurus-2022-640.webp",
+          "avif": "/media/photos/case-ppgt-pengurus-2022-640.avif"
+        },
+        {
+          "width": 1253,
+          "webp": "/media/photos/case-ppgt-pengurus-2022-1253.webp",
+          "avif": "/media/photos/case-ppgt-pengurus-2022-1253.avif"
+        }
+      ],
+      "alt": "Halaman pengurus PPGT 2022–2024 di situs komunitas."
+    }
+  ]
+}

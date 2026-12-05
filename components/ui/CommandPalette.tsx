@@ -4,13 +4,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useLenis } from "lenis/react";
 import {
-  Aperture, BarChart3, BookOpen, Briefcase, Check, Copy, Download, FolderKanban,
+  BarChart3, BookOpen, Briefcase, Check, Clapperboard, Copy, Download, FolderKanban,
   Home, Images, Languages, Mail, Search, SunMoon, X,
 } from "lucide-react";
 import { useSite } from "@/components/providers/SiteProvider";
 import { setCommandOpen, useCommandOpen } from "@/lib/command";
 import { toggleTheme } from "@/lib/theme";
-import { toggleDollyZoom, useDollyZoom } from "@/lib/dollyzoom";
 import type { MessageKey } from "@/lib/i18n";
 
 type Group = "sections" | "projects" | "actions";
@@ -23,6 +22,7 @@ const sectionLinks: { href: string; key: MessageKey; icon: React.ReactNode }[] =
   { href: "#stats", key: "navSummary", icon: <BarChart3 size={15} /> },
   { href: "#projects", key: "navProjects", icon: <FolderKanban size={15} /> },
   { href: "#gallery", key: "navGallery", icon: <Images size={15} /> },
+  { href: "/multimedia", key: "navMultimedia", icon: <Clapperboard size={15} /> },
   { href: "#contact", key: "navContact", icon: <Mail size={15} /> },
 ];
 
@@ -32,7 +32,6 @@ export function CommandPalette() {
   const [active, setActive] = useState(0);
   const [copied, setCopied] = useState(false);
   const { locale, setLocale, profile, t } = useSite();
-  const dolly = useDollyZoom();
   const router = useRouter();
   const pathname = usePathname();
   const lenis = useLenis();
@@ -71,6 +70,10 @@ export function CommandPalette() {
 
   const goTo = (href: string) => {
     close();
+    if (href.startsWith("/")) {
+      router.push(href);
+      return;
+    }
     if (pathname !== "/") {
       router.push(`/${href}`);
       return;
@@ -114,10 +117,6 @@ export function CommandPalette() {
     {
       id: "theme", group: "actions", label: t("cmdTheme"), icon: <SunMoon size={15} />,
       run: () => { toggleTheme(); close(); },
-    },
-    {
-      id: "dolly", group: "actions", label: t("cmdDollyZoom"), hint: dolly ? "ON" : "OFF",
-      icon: <Aperture size={15} />, run: () => { toggleDollyZoom(); close(); },
     },
     {
       id: "locale", group: "actions", label: locale === "id" ? t("langToEn") : t("langToId"),
@@ -186,7 +185,7 @@ export function CommandPalette() {
                 if (!groupItems.length) return null;
                 return (
                   <div key={group.id} className="mb-2 last:mb-0">
-                    <p className="px-3 pb-1.5 pt-2 text-[10px] uppercase tracking-[0.25em] text-muted">{group.label}</p>
+                    <p className="px-3 pb-1.5 pt-2 text-[11px] uppercase tracking-[0.25em] text-muted">{group.label}</p>
                     {groupItems.map((item) => {
                       flatIndex += 1;
                       const index = flatIndex;
@@ -196,7 +195,7 @@ export function CommandPalette() {
                           className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${index === current ? "bg-accent-soft text-fg" : "text-muted hover:bg-accent-soft/60 hover:text-fg"}`}>
                           <span className={index === current ? "text-accent" : "text-muted"}>{item.icon}</span>
                           <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                          {item.hint && <span className="text-[10px] tracking-widest text-muted">{item.hint}</span>}
+                          {item.hint && <span className="text-[11px] tracking-widest text-muted">{item.hint}</span>}
                         </button>
                       );
                     })}
@@ -205,7 +204,7 @@ export function CommandPalette() {
               })}
               {!filtered.length && <p className="px-3 py-10 text-center text-sm text-muted">{t("cmdEmpty")}</p>}
             </div>
-            <div className="flex items-center justify-between gap-4 border-t border-line px-4 py-2.5 text-[10px] text-muted">
+            <div className="flex items-center justify-between gap-4 border-t border-line px-4 py-2.5 text-[11px] text-muted">
               <span>{t("cmdHint")}</span>
               <span className="hidden sm:inline">Ctrl K</span>
             </div>

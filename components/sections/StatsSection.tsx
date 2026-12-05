@@ -54,7 +54,7 @@ export function StatsSection() {
         {profile.stats.map((s, i) => (
           <div key={s.label} data-stat>
             <TiltCard className="h-full rounded-2xl border border-line bg-surface p-6">
-              <p className="text-[10px] tracking-[0.25em] text-muted">{String(i + 1).padStart(2, "0")}</p>
+              <p className="text-[11px] tracking-[0.25em] text-muted">{String(i + 1).padStart(2, "0")}</p>
               <p className="mt-8 font-display text-4xl font-bold text-accent md:text-5xl">
                 <Counter value={s.value} />
               </p>

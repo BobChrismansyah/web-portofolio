@@ -78,7 +78,7 @@ export function Footer() {
           <Reveal>
             <a href={`mailto:${profile.contact.email}`} data-cursor="link"
               className="group flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-y border-line py-5">
-              <span className="text-[10px] uppercase tracking-[0.25em] text-muted">{t("contactEmailLabel")}</span>
+              <span className="text-[11px] uppercase tracking-[0.25em] text-muted">{t("contactEmailLabel")}</span>
               <span className="order-3 w-full break-all font-display text-lg font-semibold underline-draw transition-colors group-hover:text-accent sm:text-xl md:order-2 md:w-auto md:text-2xl">
                 {profile.contact.email}
               </span>
@@ -108,11 +108,11 @@ export function Footer() {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-2">
-              <span className="mr-1 text-[10px] uppercase tracking-[0.25em] text-muted">{t("contactSocials")}</span>
+              <span className="mr-1 text-[11px] uppercase tracking-[0.25em] text-muted">{t("contactSocials")}</span>
               {profile.socials.map((social) => (
                 <Magnetic key={social.url}>
                   <a href={social.url} target="_blank" rel="noreferrer" data-cursor="link"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-xs text-muted transition-colors hover:border-accent hover:text-accent">
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 py-2 text-xs text-muted transition-colors hover:border-accent hover:text-accent">
                     {social.label} <ArrowUpRight size={12} />
                   </a>
                 </Magnetic>
@@ -123,7 +123,7 @@ export function Footer() {
           <Reveal delay={0.08}>
             <TiltCard className="h-full rounded-3xl border border-line bg-surface p-6 md:p-8">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-[10px] uppercase tracking-[0.25em] text-muted">{t("contactSignal")}</p>
+                <p className="text-[11px] uppercase tracking-[0.25em] text-muted">{t("contactSignal")}</p>
                 <span className="h-2 w-2 rounded-full bg-accent" />
               </div>
               <dl className="mt-6 space-y-3 font-mono text-xs md:text-sm">
@@ -160,7 +160,7 @@ export function Footer() {
           <p className="flex items-center gap-1.5"><MapPin size={13} className="text-accent" /> {profile.contact.location}</p>
           <p>© {new Date().getFullYear()} · {t("contactRights")}</p>
           <button type="button" onClick={toTop} data-cursor="link"
-            className="inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 transition-colors hover:border-accent hover:text-accent">
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-4 py-2 transition-colors hover:border-accent hover:text-accent">
             <ArrowUp size={13} /> {t("contactScrollTop")}
           </button>
         </div>

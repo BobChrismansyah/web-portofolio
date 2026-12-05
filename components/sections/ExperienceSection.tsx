@@ -51,7 +51,8 @@ export function ExperienceSection() {
 
       <Reveal className="mt-20">
         <h3 className="text-xs tracking-[0.3em] text-accent"><ScrambleText text={t("experienceSkills")} /></h3>
-        <RevealGroup className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{t("networkingNote")}</p>
+        <RevealGroup className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {profile.skills.map((s) => (
             <RevealItem key={s.group} className="rounded-2xl border border-line bg-surface p-5">
               <p className="text-sm font-semibold">{s.group}</p>
@@ -87,7 +88,7 @@ export function ExperienceSection() {
               </li>
             ))}
           </ul>
-          <a href="/cv.pdf" download data-cursor="link" className="mt-5 inline-flex items-center gap-2 text-sm text-accent underline-draw">
+          <a href="/cv.pdf" download data-cursor="link" className="mt-3 inline-flex min-h-10 items-center gap-2 text-sm text-accent underline-draw">
             {t("experienceDownloadCv")} <ArrowUpRight size={14} />
           </a>
         </Reveal>

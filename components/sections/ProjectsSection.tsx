@@ -29,7 +29,7 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
       <TiltCard className="overflow-hidden rounded-3xl border border-line bg-surface">
         <div className="grid gap-8 p-6 sm:p-8 md:grid-cols-[1.05fr_1fr] md:items-center md:p-10">
           <div>
-            <div className="flex items-center justify-between gap-4 text-[10px] tracking-[0.25em] text-muted">
+            <div className="flex items-center justify-between gap-4 text-[11px] tracking-[0.25em] text-muted">
               <span className="text-accent">{project.year}</span>
               <span>{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
             </div>
@@ -41,7 +41,7 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
               {project.tech.map((t) => <li key={t} className="rounded-full border border-line px-3 py-1 text-xs text-muted">{t}</li>)}
             </ul>
             <Link href={`/projects/${project.slug}`} data-cursor="link"
-              className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent underline-draw">
+              className="mt-6 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-accent underline-draw">
               {t("projectsCaseStudy")} <ArrowUpRight size={16} />
             </Link>
           </div>
@@ -49,7 +49,7 @@ function ProjectCard({ project, index, total }: { project: Project; index: numbe
             className="group relative block aspect-[4/3] overflow-hidden rounded-2xl border border-line md:aspect-[5/4]">
             <Image src={webp(cover, 1280)} alt={cover.alt} width={1280} height={Math.round(1280 / cover.aspect)}
               placeholder="blur" blurDataURL={cover.blurDataURL} sizes="(max-width:768px) 90vw, 45vw"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-105" />
             <span aria-hidden className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-60" />
           </Link>
         </div>

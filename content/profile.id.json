@@ -60,7 +60,8 @@
       ],
       "tech": ["Proxmox VE", "ZeroTier", "Cloudflare", "Docker", "Grafana"],
       "links": [],
-      "cover": "setup-at-multimedia",
+      "gallery": ["case-vlab-stress", "case-vlab-dashboard", "case-vlab-cpu-stress", "case-vlab-cpu-ram", "case-vlab-ram-host", "case-vlab-memory"],
+      "cover": "work-virtual-lab",
       "year": 2025
     },
     {
@@ -75,7 +76,8 @@
       ],
       "tech": ["Bootstrap", "Web responsif"],
       "links": [],
-      "cover": "multimedia",
+      "gallery": ["case-ppgt-pengurus-2022"],
+      "cover": "work-ppgt-website",
       "year": 2024
     },
     {
@@ -91,13 +93,15 @@
       ],
       "tech": ["Python", "TensorFlow", "Keras", "scikit-learn", "NumPy"],
       "links": [],
-      "cover": "my-desk-setup-and-ready-for-wfh",
+      "gallery": [],
+      "cover": "work-bangkit",
       "year": 2023
     }
   ],
   "skills": [
     { "group": "Infrastruktur & Virtualisasi", "items": ["Proxmox VE", "Docker", "ZeroTier", "Cloudflare", "Grafana"] },
     { "group": "Sistem & Dukungan", "items": ["Linux", "Windows", "Troubleshooting perangkat keras dan lunak", "Konfigurasi jaringan", "Pemeliharaan sistem operasi"] },
+    { "group": "Jaringan & Cloud", "items": ["MikroTik", "Linux Server", "AWS"] },
     { "group": "Machine Learning", "items": ["Python", "TensorFlow", "Keras", "NumPy", "scikit-learn", "Deep learning", "MLOps"] },
     { "group": "Web", "items": ["Bootstrap"] }
   ],

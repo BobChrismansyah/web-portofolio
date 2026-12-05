@@ -1,11 +1,12 @@
 "use client";
 import Image from "next/image";
 import { motion, useSpring, useTransform } from "motion/react";
-import { ArrowDown, MapPin } from "lucide-react";
+import { ArrowDown, Clapperboard, MapPin } from "lucide-react";
 import { useSite } from "@/components/providers/SiteProvider";
 import { pointerX, pointerY } from "@/lib/pointer";
 import { heroPhoto, webp } from "@/lib/media";
 import { InteractiveGrid } from "@/components/motion/InteractiveGrid";
+import { HeroShader } from "@/components/motion/HeroShader";
 import { MagneticLetterText, ScrambleText } from "@/components/motion/TextEffects";
 import { ParallaxLayer } from "@/components/motion/ParallaxLayer";
 import { Magnetic } from "@/components/motion/Magnetic";
@@ -26,6 +27,7 @@ export function Hero() {
 
   return (
     <section id="hero" className="relative isolate flex min-h-svh items-center overflow-clip px-6 pb-20 pt-28">
+      <HeroShader />
       <InteractiveGrid />
       <div aria-hidden className="grid-dots absolute inset-0 opacity-20" />
       <div aria-hidden className="pointer-events-none absolute -right-40 top-1/4 h-[36rem] w-[36rem] rounded-full bg-accent/10 blur-[120px]" />
@@ -53,10 +55,14 @@ export function Hero() {
               className="inline-flex h-12 items-center rounded-full border border-line px-6 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent">
               {t("heroTalk")}
             </a></Magnetic>
+            <Magnetic><a href="/multimedia" data-cursor="link"
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent">
+              {t("heroMultimedia")} <Clapperboard size={15} />
+            </a></Magnetic>
           </div>
 
           <div className="mt-11">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted"><ScrambleText text={t("heroStack")} /></p>
+            <p className="text-[11px] uppercase tracking-[0.3em] text-muted"><ScrambleText text={t("heroStack")} /></p>
             <div className="mt-3 flex flex-wrap gap-2">
               {badges.map((b) => (
                 <DraggableBadge key={b} className="rounded-full border border-line bg-surface/70 px-4 py-2 text-xs text-muted">
@@ -92,7 +98,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted">
+      <div className="absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-muted">
         <span>{t("heroScroll")}</span>
         <motion.span aria-hidden animate={reduce ? undefined : { y: [0, 6, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}>

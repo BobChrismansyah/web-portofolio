@@ -1,15 +1,15 @@
 "use client";
 import { useSyncExternalStore } from "react";
 
-// Server snapshots default to false so markup is stable; the real value arrives after hydration.
-function useMediaQuery(query: string, serverSnapshot = false) {
+// Server snapshots stay false so markup is stable; the real value arrives after hydration.
+function useMediaQuery(query: string) {
   const subscribe = (callback: () => void) => {
     const media = window.matchMedia(query);
     media.addEventListener("change", callback);
     return () => media.removeEventListener("change", callback);
   };
   const getSnapshot = () => window.matchMedia(query).matches;
-  const getServerSnapshot = () => serverSnapshot;
+  const getServerSnapshot = () => false;
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }
 
@@ -64,7 +64,5 @@ export function useFinePointer() {
 }
 
 export function useCompactViewport() {
-  // Short landscape phones need the static Story layout too. Server snapshot is
-  // true so phones never hydrate the pinned layout first; wide screens swap after hydration.
-  return useMediaQuery("(max-width: 767px), (max-height: 520px)", true);
+  return useMediaQuery("(max-width: 767px)");
 }

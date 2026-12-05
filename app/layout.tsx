@@ -8,7 +8,7 @@ import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvide
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { CustomCursor } from "@/components/motion/CustomCursor";
-import { DollyZoom } from "@/components/motion/DollyZoom";
+import { TapRipple } from "@/components/ui/TapRipple";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#08090b" };
+export const viewport: Viewport = { themeColor: "#08090b", viewportFit: "cover" };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}try{if(localStorage.getItem("dollyzoom")==="1")document.documentElement.dataset.dollyzoom="on";}catch(e){}})();`;
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark";}catch(e){document.documentElement.dataset.theme="dark";}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = JSON.stringify({
@@ -62,13 +62,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="isolate min-h-svh overflow-x-clip bg-bg text-fg antialiased">
+      <body className="min-h-svh overflow-x-clip bg-bg text-fg antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
-        <DollyZoom />
         <SiteProvider>
           <SmoothScrollProvider>
             <ScrollProgress />
             <CustomCursor />
+            <TapRipple />
             <Navbar />
             <CommandPalette />
             <main id="main">{children}</main>

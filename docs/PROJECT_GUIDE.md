@@ -31,8 +31,6 @@ dan kontak.
 - **Theme gelap/terang** — default gelap, disimpan di `localStorage`, diterapkan sebelum paint.
 - **Bilingual ID/EN** — konten lengkap dua bahasa, deteksi bahasa browser, toggle manual.
 - **Command palette** — `Ctrl/Cmd+K` untuk mencari bagian, proyek, dan aksi cepat.
-- **Dolly zoom mode** — efek kamera global: dua latar pada kedalaman berbeda digerakkan scroll;
-  toggle dari command palette, disimpan di `localStorage`, dipulihkan sebelum paint.
 - **Cerita scroll-pinned** — 4 bab dengan progress dan navigasi; fallback statis di layar kecil.
 - **Proyek sticky cards** — kartu bertumpuk saat scroll di desktop; normal di mobile.
 - **Galeri interaktif** — filter kategori, lightbox, video hover-play.
@@ -221,6 +219,7 @@ Folder `.next/`, `node_modules/`, dan `tsconfig.tsbuildinfo` adalah artefak buil
 | Route | File | Mode | Catatan |
 |---|---|---|---|
 | `/` | `app/page.tsx` | Static | Semua section beranda |
+| `/multimedia` | `app/multimedia/page.tsx` | Static | Latar belakang multimedia, live production, dan dokumentasi |
 | `/projects/virtual-cybersecurity-laboratory` | `app/projects/[slug]/page.tsx` | SSG | Dari `profile.projects` |
 | `/projects/ppgt-community-website` | idem | SSG | |
 | `/projects/bangkit-machine-learning` | idem | SSG | |
@@ -331,7 +330,7 @@ Field penting:
 - `stats[]` — `{ label, value }`. Nilai desimal ditampilkan 2 angka; integer mendapat `+`.
 - `experience[]` — `company`, `role`, `start`, `end`, `location`, `bullets[]`.
 - `projects[]` — `slug`, `title`, `company`, `period`, `summary`, `highlights[]`,
-  `tech[]`, `links[]`, `cover` (id foto), `year`.
+  `tech[]`, `links[]`, `gallery[]` (id screenshot studi kasus), `cover` (id foto), `year`.
 - `contact` — `email` dan `location` (dipakai Footer dan command palette).
 - `socials[]` — `{ label, url }`.
 
@@ -362,15 +361,43 @@ Field penting:
 - Foto dengan id tertentu dipakai langsung oleh kode:
   - Hero: `bob`
   - Experience preview: `multimedia`, `setup-at-multimedia`, `volunteer`
-  - Story: `multimedia`, `setup-at-multimedia`, `volunteer`, `my-desk-setup-and-ready-for-wfh`
+  - Story: `work-ppgt-website`, `story-virtual-lab`, `story-vice-secretary`, `story-bangkit`
   - Cover proyek: lihat `projects[].cover` di profil
   Jangan mengganti id tanpa memperbarui referensi tersebut.
-- Video hanya tampil saat filter `all`; video tidak masuk lightbox.
+- Screenshot dokumentasi studi kasus ada di `content/generated/case-studies.json`
+  (`photos[]`), dipakai lewat `projects[].gallery` dan tidak ikut galeri beranda.
+- Foto sumber yang diberikan ada di `content/source/` (tidak disajikan langsung).
+- Galeri beranda menampilkan 9 foto pertama; tombol "Lihat semua" membuka sisanya.
+- Video hanya tampil saat filter `all` setelah galeri dibuka penuh; video tidak masuk lightbox.
 - Untuk menambah foto: siapkan file WebP/AVIF di `public/media/photos/`, tambah entri
   manifest (termasuk `blurDataURL`), lalu galeri otomatis menampilkannya.
   Script pemrosesan media lama **tidak ada di repo ini**; aset optimized sudah di-commit.
 - Untuk menambah video: siapkan MP4/WebM + poster di `public/media/videos/`, lalu tambah
   entri di `videos.json` (`mp4`, `webm`, `poster`, `caption`, `duration`).
+
+### Halaman multimedia
+
+Halaman `/multimedia` memakai manifest terpisah: `content/generated/multimedia.json`
+(`photos[]` dan `videos[]`). Sumber dokumentasi ada di folder
+`../videofoto yang pernah saya edit` (di luar folder aplikasi).
+
+```bash
+npm run media:multimedia              # proses file baru/berubah
+npm run media:multimedia -- --force   # proses ulang semua
+```
+
+Script `scripts/build-multimedia.mjs`:
+
+- mengubah foto menjadi WebP/AVIF beberapa ukuran + `blurDataURL`;
+- mengompres video ke MP4 H.264 (maks. 1280px landscape / 720px portrait, 30 fps,
+  `+faststart`) dan membuat poster;
+- menulis ulang manifest. Video di halaman memakai `preload="none"`, jadi file MP4
+  baru diunduh saat pengunjung menekan play.
+
+Caption dikenal berdasarkan nama file di `CAPTIONS`; file baru otomatis memakai nama
+file sebagai caption. Untuk poster video panjang, atur waktu di `POSTER_AT`.
+Aset lama yang tidak ada di sumber akan tetap ada di `public/media/multimedia/`,
+tetapi tidak lagi masuk manifest.
 
 ### CV
 
@@ -386,10 +413,9 @@ mengubah kode.
 | Smooth scroll | `SmoothScrollProvider.tsx` | Lenis + update ScrollTrigger |
 | Progress bar | `ScrollProgress.tsx` | Skala horizontal mengikuti scroll |
 | Cursor kustom | `CustomCursor.tsx` | Hanya pointer presisi; label `data-cursor` |
-| Navbar | `Navbar.tsx` | Sembunyi saat scroll ke bawah hanya di ≥1024px; section aktif via IntersectionObserver |
+| Navbar | `Navbar.tsx` | Sembunyi saat scroll ke bawah; section aktif via IntersectionObserver |
 | Toggle tema/bahasa | Navbar | `toggleTheme()` / `setLocale()` |
-| Command palette | `CommandPalette.tsx` | `Ctrl/Cmd+K`, cari section/proyek, aksi tema/dolly zoom/bahasa/email/CV |
-| Dolly zoom | `DollyZoom.tsx`, `lib/dollyzoom.ts` | Dua latar `translateZ` digerakkan variabel `--dolly` (scroll 0→1); konten tetap ukuran |
+| Command palette | `CommandPalette.tsx` | `Ctrl/Cmd+K`, cari section/proyek, aksi tema/bahasa/email/CV |
 | Hero | `Hero.tsx` | Grid interaktif, foto parallax/tilt, badge bisa digeser |
 | Nama hero | `TextEffects.tsx` | Huruf terangkat saat hover; warna hover memakai class CSS |
 | Cerita | `StorySection.tsx` | 4 bab pinned di desktop; daftar statis di `<768px` |
@@ -476,7 +502,7 @@ Breakpoint utama:
 |---|---|
 | `< 640px` | Layout satu kolom, galeri 1 kolom, tombol wrap |
 | `640–767px` | Galeri 2 kolom; section lain satu kolom |
-| `768–1023px` | Grid konten `md` aktif; Cerita/Proyek memakai layout pinned/sticky; navbar masih mobile |
+| `768–1023px` | Grid konten `md` aktif; Cerita/Proyek tetap fallback statis; navbar masih mobile |
 | `≥ 1024px` | Navbar desktop, Hero 2 kolom, kontak 2 kolom, galeri 3 kolom |
 | `≥ 1280px` | Container maksimal `max-w-7xl` |
 
@@ -486,28 +512,16 @@ Perilaku khusus:
   dan tetap muat tanpa overflow.
 - Logo navbar boleh turun dua baris pada 320px.
 - Email kontak memakai `break-all` dan ukuran dasar `text-lg` agar tidak terpotong di 320px.
-- Cerita dan kartu proyek memakai versi statis di bawah 768px, dan juga saat tinggi
-  viewport ≤ 520px (landscape ponsel). Snapshot server juga memakai versi statis agar
-  ponsel tidak sempat merender layout pinned saat hidrasi.
-- Menu mobile dibatasi `max-height: calc(100dvh - 4rem)` dan bisa di-scroll, jadi semua
-  tautan tetap terjangkau di landscape.
-- Hero, body, halaman 404, dan panel sticky Cerita memakai `svh`, bukan `vh`, agar tidak
-  tertutup address bar iOS.
+- Cerita dan kartu proyek memakai versi statis di bawah 768px.
 - `section[id]` dan `footer[id]` punya `scroll-margin-top: 5rem` untuk navbar fixed.
-- Navbar tidak pernah auto-hide di bawah 1024px, jadi tombol menu selalu bisa di-tap;
-  auto-hide saat scroll ke bawah tetap berlaku di desktop. Tombol hamburger 44px.
-- Interaksi tap nyata (buka menu → tap link → buka menu lagi → tap link terakhir) diuji
-  pada 320, 390, 844, dan 851px: header tetap `top: 0`, tanpa overflow horizontal.
 
-Matriks yang sudah diuji dengan Playwright (tanpa overflow dokumen/navbar):
+Matriks yang sudah diuji dengan Playwright Chromium (tanpa overflow dokumen/navbar):
 
-- Chromium: `1920×1080`, `1440×900`, `1366×768`, `1280×800`, `1024×768`, `820×1180`,
-  `768×1024`, `430×932`, `390×844`, `375×667`, `360×800`, `320×568`, `851×393`, `844×390`.
-- WebKit: iPhone 13 `390×664`, iPhone SE `320×568`, iPhone 13 landscape `844×390`.
+`1920×1080`, `1440×900`, `1366×768`, `1280×800`, `1024×768`, `820×1180`,
+`768×1024`, `430×932`, `390×844`, `375×667`, `360×800`, `320×568`, dan landscape `844×390`.
 
-WebKit diuji untuk metrik layout dan menu; screenshot penuh belum. Firefox belum diuji
-otomatis. Cek manual di keduanya sebelum rilis besar, terutama `text-glow`,
-`mix-blend-difference` pada cursor, dan video.
+Belum diuji otomatis di Safari/Firefox. Lakukan cek manual di kedua browser itu sebelum
+rilis besar, terutama untuk `text-glow`, `mix-blend-difference` pada cursor, dan video.
 
 ---
 
@@ -538,8 +552,7 @@ Checklist manual sebelum deploy:
 - [ ] Filter galeri, buka lightbox, navigasi panah/Escape, mainkan video.
 - [ ] Salin email di kontak dan cek feedback "Tersalin/Copied".
 - [ ] Jam kontak berjalan dan sesuai WITA.
-- [ ] Menu mobile, Escape, dan tautan anchor; navbar tetap terlihat setelah tap link.
-- [ ] Mode dolly zoom via `Ctrl/Cmd+K`: aktif, bertahan setelah reload, tidak menutupi lightbox/menu.
+- [ ] Menu mobile, Escape, dan tautan anchor.
 - [ ] Tidak ada overflow horizontal pada 320px dan 768px.
 - [ ] Tidak ada error console.
 - [ ] Ganti CV dan cek file terunduh.
@@ -566,10 +579,8 @@ Deploy:
 | Cerita | Crossfade dipersempit agar dua judul bab tidak bertumpuk saat transisi | `StorySection.tsx` |
 | Hero | Warna hover huruf dipindah dari Motion ke CSS; memperbaiki huruf B/“ah” yang tertinggal warna lama setelah ganti tema | `TextEffects.tsx` |
 | Responsif | Email kontak diperkecil di layar sempit; audit 320–1920px | `Footer.tsx` |
-| Responsif lanjutan | Menu landscape bisa di-scroll, Cerita statis di viewport pendek, `svh` untuk iOS, snapshot server compact, indikator dev disembunyikan | `Navbar.tsx`, `useReducedMotion.ts`, `StorySection.tsx`, `Hero.tsx`, `app/layout.tsx`, `next.config.ts` |
-| Navbar mobile | Auto-hide dimatikan di bawah 1024px agar hamburger selalu terjangkau; target sentuh 44px | `Navbar.tsx` |
-| Dolly zoom | Mode efek kamera global: dua latar `translateZ` digerakkan `--dolly`, toggle di command palette, dipulihkan sebelum paint, persist di `localStorage` | `DollyZoom.tsx`, `lib/dollyzoom.ts`, `app/globals.css`, `app/layout.tsx`, `CommandPalette.tsx`, `lib/i18n.ts` |
 | Dokumentasi | Panduan proyek ini + pembaruan README | `docs/PROJECT_GUIDE.md`, `README.md` |
+| Multimedia | Halaman `/multimedia`, manifest terpisah, kompresi otomatis video/foto | `app/multimedia/page.tsx`, `MultimediaPage.tsx`, `scripts/build-multimedia.mjs` |
 
 Catatan bug hero: sebelumnya `whileHover` di `MagneticLetterText` menulis `color` inline.
 Huruf yang pernah di-hover menyimpan warna tema lama, sehingga setelah toggle tema huruf

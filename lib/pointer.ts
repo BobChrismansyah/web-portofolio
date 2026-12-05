@@ -13,4 +13,15 @@ if (typeof window !== "undefined") {
     pointerX.set(e.clientX / window.innerWidth);
     pointerY.set(e.clientY / window.innerHeight);
   }, { passive: true });
+  // Fingers: pointermove is cancelled as soon as the page starts scrolling, so also read touches (passive = scrolling is never blocked).
+  const touch = (e: TouchEvent) => {
+    const t = e.touches[0];
+    if (!t) return;
+    cursorX.set(t.clientX);
+    cursorY.set(t.clientY);
+    pointerX.set(t.clientX / window.innerWidth);
+    pointerY.set(t.clientY / window.innerHeight);
+  };
+  window.addEventListener("touchstart", touch, { passive: true });
+  window.addEventListener("touchmove", touch, { passive: true });
 }

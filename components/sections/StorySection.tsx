@@ -22,10 +22,10 @@ export function StorySection() {
   const lenis = useLenis();
   const { profile, t } = useSite();
   const chapterData = [
-    { id: "web", year: "2021", title: profile.experience[0].role, text: profile.experience[0].bullets.join(" "), image: photo("multimedia") },
-    { id: "lab", year: "2024", title: profile.experience[1].role, text: profile.experience[1].bullets.join(" "), image: photo("setup-at-multimedia") },
-    { id: "org", year: "2022", title: profile.experience[2].role, text: profile.experience[2].bullets.join(" "), image: photo("volunteer") },
-    { id: "ml", year: "2023", title: "Bangkit Academy — Machine Learning", text: profile.education[1].notes, image: photo("my-desk-setup-and-ready-for-wfh") },
+    { id: "web", year: "2021", title: profile.experience[0].role, text: profile.experience[0].bullets.join(" "), image: photo("work-ppgt-website") },
+    { id: "lab", year: "2024", title: profile.experience[1].role, text: profile.experience[1].bullets.join(" "), image: photo("story-virtual-lab") },
+    { id: "org", year: "2022", title: profile.experience[2].role, text: profile.experience[2].bullets.join(" "), image: photo("story-vice-secretary") },
+    { id: "ml", year: "2023", title: "Bangkit Academy — Machine Learning", text: profile.education[1].notes, image: photo("story-bangkit") },
   ];
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const op0 = useTransform(scrollYProgress, opacityRanges[0], opacityValues[0]);
@@ -104,13 +104,15 @@ export function StorySection() {
           </div>
         </div>
 
-        <nav aria-label={t("storyChapterAria")} className="absolute right-5 top-1/2 flex -translate-y-1/2 flex-col items-center gap-3">
+        <nav aria-label={t("storyChapterAria")} className="absolute right-5 top-1/2 flex -translate-y-1/2 flex-col items-center gap-1">
           <div className="relative h-24 w-px bg-line">
             <motion.div aria-hidden style={{ scaleY: scrollYProgress }} className="absolute inset-0 origin-top bg-accent" />
           </div>
           {chapterData.map((c, i) => (
             <button key={c.id} type="button" onClick={() => goTo(i)} aria-label={`${t("storyChapterAria")} ${i + 1}: ${c.title}`} aria-current={i === active ? "step" : undefined}
-              className={`h-2.5 w-2.5 rounded-full border border-fg/40 transition-transform hover:scale-125 focus-visible:scale-125 ${i === active ? "bg-accent" : "bg-transparent"}`} />
+              className="group grid h-8 w-8 place-items-center">
+              <span className={`h-2.5 w-2.5 rounded-full border border-fg/40 transition-transform group-hover:scale-125 group-focus-visible:scale-125 ${i === active ? "bg-accent" : "bg-transparent"}`} />
+            </button>
           ))}
         </nav>
       </div>

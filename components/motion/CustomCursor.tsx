@@ -44,7 +44,7 @@ export function CustomCursor() {
         animate={{ scale: isLabel ? 1 : 0.7, opacity: isLabel ? 1 : 0 }}
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
         className="cursor-ring absolute left-0 top-0 h-20 w-20 place-items-center rounded-full bg-[var(--accent)] text-on-accent">
-        <span className="flex flex-col items-center gap-1 text-[10px] font-bold uppercase tracking-[0.18em]">
+        <span className="flex flex-col items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em]">
           {variant === "drag" && <MoveHorizontal size={16} strokeWidth={2.5} />}
           {text || (variant === "drag" ? "DRAG" : t("projectsView"))}
         </span>

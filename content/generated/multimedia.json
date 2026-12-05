@@ -1,0 +1,183 @@
+{
+  "photos": [
+    {
+      "id": "5-sisopak-serah-terima",
+      "original": "5 Sisopak Serah Terima.png",
+      "width": 10866,
+      "height": 5433,
+      "aspect": 2,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAgABABoJQBOgCFXQQbxTgD+8jREhQlbMhEdbpQIzsOvSRlBk2+33/C7PeaEuAAAAA==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/multimedia/photos/5-sisopak-serah-terima-640.webp",
+          "avif": "/media/multimedia/photos/5-sisopak-serah-terima-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/multimedia/photos/5-sisopak-serah-terima-1280.webp",
+          "avif": "/media/multimedia/photos/5-sisopak-serah-terima-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/multimedia/photos/5-sisopak-serah-terima-1920.webp",
+          "avif": "/media/multimedia/photos/5-sisopak-serah-terima-1920.avif"
+        }
+      ],
+      "alt": "Poster Serah Terima Gedung Gereja Toraja Pos PI Bukit Sisopak",
+      "caption": "Poster Serah Terima Gedung Gereja Toraja Pos PI Bukit Sisopak",
+      "group": "multimedia"
+    },
+    {
+      "id": "banner",
+      "original": "banner.png",
+      "width": 1080,
+      "height": 1920,
+      "aspect": 0.5625,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwAwCdASoQABwAPxFysVCsJqSisAgBgCIJYwAAUWIo+Rcq5fu+olMOAP63c2HmxWZFWaY9guDrDOJHzev+hdfMk/SWEHfjdkj54fl2TCiySWO/C25QGKzux31WnPghEu2K4veaJxbpC7zG3EgtVl/39UPriGeo1+m17qCdZAbd/sNPWWN0pRhcUg0f6Xo7EoWgKnRyF8NhGKAbr7JAAA==",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/multimedia/photos/banner-640.webp",
+          "avif": "/media/multimedia/photos/banner-640.avif"
+        },
+        {
+          "width": 1080,
+          "webp": "/media/multimedia/photos/banner-1080.webp",
+          "avif": "/media/multimedia/photos/banner-1080.avif"
+        }
+      ],
+      "alt": "Poster ucapan ulang tahun",
+      "caption": "Poster ucapan ulang tahun",
+      "group": "multimedia"
+    },
+    {
+      "id": "poster-open-donasi-barang-bekas-baksos",
+      "original": "Poster OPEN DONASI BARANG BEKAS BAKSOS.png",
+      "width": 3375,
+      "height": 6000,
+      "aspect": 0.5625,
+      "takenAt": null,
+      "year": null,
+      "blurDataURL": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBACdASoQABwAPxF0sVCsJqSisAgBgCIJYwAAVJOlOKq3OiPq1WtUfV5zAAD+1GosG+lby/HAHQAgcWDuH/bK3oFopmTLNHqoNDbmtY99N71Ruwx9wAnWP8Mv6P0YAezh31VWcebYFsscF/vn9TN+hi+lnstWddLk3V+vOqAqPInW6BUkPvMUhdtDDHnbZLWlHPKC3ee04GujwAA=",
+      "variants": [
+        {
+          "width": 640,
+          "webp": "/media/multimedia/photos/poster-open-donasi-barang-bekas-baksos-640.webp",
+          "avif": "/media/multimedia/photos/poster-open-donasi-barang-bekas-baksos-640.avif"
+        },
+        {
+          "width": 1280,
+          "webp": "/media/multimedia/photos/poster-open-donasi-barang-bekas-baksos-1280.webp",
+          "avif": "/media/multimedia/photos/poster-open-donasi-barang-bekas-baksos-1280.avif"
+        },
+        {
+          "width": 1920,
+          "webp": "/media/multimedia/photos/poster-open-donasi-barang-bekas-baksos-1920.webp",
+          "avif": "/media/multimedia/photos/poster-open-donasi-barang-bekas-baksos-1920.avif"
+        }
+      ],
+      "alt": "Poster Open Donasi Barang Bekas Baksos 2026",
+      "caption": "Poster Open Donasi Barang Bekas Baksos 2026",
+      "group": "multimedia"
+    }
+  ],
+  "videos": [
+    {
+      "id": "0921-3",
+      "original": "0921(3).mp4",
+      "duration": 180.61,
+      "width": 720,
+      "height": 1280,
+      "aspect": 0.5625,
+      "mp4": "/media/multimedia/videos/0921-3.mp4",
+      "poster": "/media/multimedia/videos/0921-3-poster.jpg",
+      "sizeMB": 19.28,
+      "caption": "Video sapaan & pengumuman jemaat",
+      "group": "multimedia"
+    },
+    {
+      "id": "1109-1",
+      "original": "1109(1).mp4",
+      "duration": 61.07,
+      "width": 720,
+      "height": 1280,
+      "aspect": 0.5625,
+      "mp4": "/media/multimedia/videos/1109-1.mp4",
+      "poster": "/media/multimedia/videos/1109-1-poster.jpg",
+      "sizeMB": 13.47,
+      "caption": "Konten edukasi kesehatan — Memicu Osteoporosis",
+      "group": "multimedia"
+    },
+    {
+      "id": "baksos2026-6",
+      "original": "Baksos2026_6.mp4",
+      "duration": 192.62,
+      "width": 1280,
+      "height": 720,
+      "aspect": 1.7778,
+      "mp4": "/media/multimedia/videos/baksos2026-6.mp4",
+      "poster": "/media/multimedia/videos/baksos2026-6-poster.jpg",
+      "sizeMB": 42.94,
+      "caption": "Dokumentasi Bakti Sosial 2026",
+      "group": "multimedia"
+    },
+    {
+      "id": "info-minggu4",
+      "original": "Info (minggu4).mp4",
+      "duration": 107.22,
+      "width": 1280,
+      "height": 720,
+      "aspect": 1.7778,
+      "mp4": "/media/multimedia/videos/info-minggu4.mp4",
+      "poster": "/media/multimedia/videos/info-minggu4-poster.jpg",
+      "sizeMB": 6.79,
+      "caption": "Info mingguan jemaat",
+      "group": "multimedia"
+    },
+    {
+      "id": "mbdk-3",
+      "original": "MBDK  3.mp4",
+      "duration": 36.5,
+      "width": 720,
+      "height": 1280,
+      "aspect": 0.5625,
+      "mp4": "/media/multimedia/videos/mbdk-3.mp4",
+      "poster": "/media/multimedia/videos/mbdk-3-poster.jpg",
+      "sizeMB": 7.03,
+      "caption": "Konten kreatif green screen",
+      "group": "multimedia"
+    },
+    {
+      "id": "mingguterahir",
+      "original": "MingguTerahir.mp4",
+      "duration": 134.84,
+      "width": 1280,
+      "height": 720,
+      "aspect": 1.7778,
+      "mp4": "/media/multimedia/videos/mingguterahir.mp4",
+      "poster": "/media/multimedia/videos/mingguterahir-poster.jpg",
+      "sizeMB": 13.17,
+      "caption": "Video perayaan minggu terakhir",
+      "group": "multimedia"
+    },
+    {
+      "id": "timeline-1",
+      "original": "Timeline 1.mov",
+      "duration": 406.33,
+      "width": 1280,
+      "height": 720,
+      "aspect": 1.7778,
+      "mp4": "/media/multimedia/videos/timeline-1.mp4",
+      "poster": "/media/multimedia/videos/timeline-1-poster.jpg",
+      "sizeMB": 23.07,
+      "caption": "Music video & montage perayaan",
+      "group": "multimedia"
+    }
+  ],
+  "failed": []
+}

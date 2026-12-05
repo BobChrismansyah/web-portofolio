@@ -40,7 +40,10 @@
   --font-sans: var(--font-geist-sans);
 }
 
-html { background: var(--bg); }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Touch: no 300ms tap delay / double-tap zoom, no grey flash on tap. iOS zooms the page when an input is under 16px. */
+a, button, [role="button"], label, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+input, textarea, select { font-size: max(16px, 1em); }
 body {
   background: var(--bg);
   color: var(--fg);
@@ -84,48 +87,21 @@ section[id], footer[id] { scroll-margin-top: 5rem; }
 
 .grid-dots { background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 28px 28px; }
 
-.gallery-grid:hover .gallery-item:not(:hover),
-.gallery-grid:focus-within .gallery-item:not(:focus-within) { opacity: .32; }
+/* hover only on devices that can hover: on iOS a tap leaves :hover stuck and would keep the other photos dimmed */
+@media (hover: hover) {
+  .gallery-grid:hover .gallery-item:not(:hover),
+  .gallery-grid:focus-within .gallery-item:not(:focus-within) { opacity: .32; }
+}
 .gallery-item { transition: opacity .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
 
 .text-glow { text-shadow: 0 0 48px var(--glow); }
-
-/* Dolly zoom: two backdrop planes at different depths, both scaled by scroll progress
-   (--dolly 0→1) so they separate while the content — the subject — never changes size.
-   shortcut: flat planes approximate the vertigo effect; a true optical dolly zoom needs a
-   multi-plane scene with real per-element Z — upgrade by giving section media their own
-   translateZ inside a preserve-3d container. */
-.dolly-zoom {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  perspective: 1000px;
-  perspective-origin: 50% 45%;
-  display: none;
-}
-html[data-dollyzoom="on"] .dolly-zoom { display: block; }
-
-.dolly-zoom__grid,
-.dolly-zoom__glow {
-  position: absolute;
-  inset: -25%;
-  will-change: transform;
-  backface-visibility: hidden;
-}
-.dolly-zoom__grid {
-  background-image: radial-gradient(var(--line) 1px, transparent 1px);
-  background-size: 34px 34px;
-  transform: translateZ(calc(var(--dolly, 0) * 320px));
-}
-.dolly-zoom__glow {
-  background: radial-gradient(45% 40% at 50% 40%, var(--glow), transparent 70%);
-  transform: translateZ(calc(var(--dolly, 0) * 140px));
-}
 
 /* Reduced motion: only the page-level smooth scrolling is turned off. Hover transitions stay on (they are not
    the kind of motion that causes discomfort). Big scroll effects are controlled in lib/useReducedMotion.ts. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Skills strip: outlined words that fill with the accent color on hover */
+.marquee-word { color: transparent; -webkit-text-stroke: 1.2px var(--fg); transition: color .3s, -webkit-text-stroke-color .3s; }
+@media (hover: hover) { .marquee-word:hover { color: var(--accent); -webkit-text-stroke-color: var(--accent); } }

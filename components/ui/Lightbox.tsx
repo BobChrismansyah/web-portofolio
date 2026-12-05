@@ -3,10 +3,16 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useLenis } from "lenis/react";
 import { useSite } from "@/components/providers/SiteProvider";
-import type { Photo } from "@/lib/media";
+
+export type LightboxPhoto = {
+  alt: string;
+  aspect: number;
+  blurDataURL: string;
+  variants: { width: number; webp: string }[];
+};
 
 export function Lightbox({ items, index, onClose, onNavigate }: {
-  items: Photo[]; index: number; onClose: () => void; onNavigate: (delta: number) => void;
+  items: LightboxPhoto[]; index: number; onClose: () => void; onNavigate: (delta: number) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const touchX = useRef(0);
@@ -60,7 +66,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: {
         className="absolute left-4 h-11 w-11 rounded-full border border-white/40 text-white hover:border-white md:left-10">←</button>
       <Image src={variant.webp} alt={item.alt} width={1280} height={Math.round(1280 / item.aspect)}
         placeholder="blur" blurDataURL={item.blurDataURL} sizes="90vw"
-        onClick={(e) => e.stopPropagation()} className="max-h-[85vh] w-auto rounded-lg object-contain" />
+        onClick={(e) => e.stopPropagation()} className="max-h-[85svh] w-auto rounded-lg object-contain" />
       <button type="button" aria-label={t("lightboxNext")} onClick={(e) => { e.stopPropagation(); onNavigate(1); }}
         className="absolute right-4 h-11 w-11 rounded-full border border-white/40 text-white hover:border-white md:right-10">→</button>
       <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs tracking-widest text-white/70">

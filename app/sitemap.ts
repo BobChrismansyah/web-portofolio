@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", ...profile.projects.map((p) => `/projects/${p.slug}`)].map((path) => ({
+  return ["/", "/multimedia", ...profile.projects.map((p) => `/projects/${p.slug}`)].map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: new Date(),
   }));
