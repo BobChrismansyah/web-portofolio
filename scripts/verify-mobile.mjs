@@ -65,6 +65,8 @@ for (const s of screens) {
   if (s.name === "iPhone 14") {
     await page.waitForTimeout(2000);
     check(s.name, "WebGL hero background is running", (await page.locator("[data-hero-shader][data-shader=running]").count()) === 1);
+    await page.evaluate(() => document.querySelector("[data-skill-marquee]")?.scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(400);
     const t1 = await page.evaluate(() => getComputedStyle(document.querySelector("[data-skill-marquee] > div")).transform);
     await page.waitForTimeout(1200);
     const t2 = await page.evaluate(() => getComputedStyle(document.querySelector("[data-skill-marquee] > div")).transform);

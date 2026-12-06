@@ -19,7 +19,7 @@ dan kontak.
 | Jenis | Portfolio satu halaman + halaman studi kasus |
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS v4, CSS variables untuk tema |
-| Animasi | Motion (Framer Motion), Lenis, GSAP ScrollTrigger |
+| Animasi | Motion (Framer Motion), Lenis |
 | Ikon | lucide-react |
 | Bahasa | Indonesia + Inggris (toggle di navbar) |
 | Tema | Gelap + terang (toggle di navbar) |
@@ -156,7 +156,7 @@ bob-portfolio/
 ├─ components/
 │  ├─ providers/
 │  │  ├─ SiteProvider.tsx     # Locale store, profil aktif, t(), useSite()
-│  │  └─ SmoothScrollProvider.tsx  # Lenis + sinkronisasi GSAP ScrollTrigger
+│  │  └─ SmoothScrollProvider.tsx  # Lenis
 │  ├─ sections/
 │  │  ├─ Navbar.tsx           # Navigasi desktop/mobile, toggle tema & bahasa,
 │  │  │                       # active section, tombol palette
@@ -410,7 +410,7 @@ mengubah kode.
 
 | Fitur | Lokasi | Perilaku |
 |---|---|---|
-| Smooth scroll | `SmoothScrollProvider.tsx` | Lenis + update ScrollTrigger |
+| Smooth scroll | `SmoothScrollProvider.tsx` | Lenis |
 | Progress bar | `ScrollProgress.tsx` | Skala horizontal mengikuti scroll |
 | Cursor kustom | `CustomCursor.tsx` | Hanya pointer presisi; label `data-cursor` |
 | Navbar | `Navbar.tsx` | Sembunyi saat scroll ke bawah; section aktif via IntersectionObserver |
@@ -435,7 +435,7 @@ sengaja selalu dijalankan, termasuk saat OS meminta reduced motion. Yang tetap a
 
 Jika ingin menghormati setelan OS lagi, ubah `useReducedMotion()` agar memakai
 `useOsReducedMotion()` dan hapus `respectReducedMotion: false` di `SmoothScrollProvider`.
-Jangan mengubah ini tanpa memahami efeknya pada scene pinned dan ScrollTrigger.
+Jangan mengubah ini tanpa memahami efeknya pada scene pinned.
 
 ---
 

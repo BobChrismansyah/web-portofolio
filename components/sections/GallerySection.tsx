@@ -19,7 +19,7 @@ function VideoTile({ video, reduce }: { video: Video; reduce: boolean }) {
   return (
     <figure className="gallery-item mb-4 break-inside-avoid overflow-hidden rounded-2xl border border-line bg-surface">
       <div className="relative" onMouseEnter={play} onMouseLeave={pause} onFocus={play} onBlur={pause}>
-        <video ref={ref} controls muted loop playsInline preload="metadata" poster={video.poster}
+        <video ref={ref} controls muted loop playsInline preload="none" width={video.width} height={video.height} poster={video.poster}
           aria-label={video.caption} data-cursor="view" data-cursor-text={t("galleryPlay")}
           className="w-full bg-black">
           <source src={video.webm} type="video/webm" />

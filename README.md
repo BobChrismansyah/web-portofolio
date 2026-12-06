@@ -2,7 +2,7 @@
 
 Portfolio pribadi dengan tema gelap/terang, bahasa Indonesia/Inggris, command palette,
 studi kasus proyek, dan galeri interaktif. Dibangun dengan Next.js 16 App Router,
-TypeScript, Tailwind CSS v4, Motion, Lenis, GSAP ScrollTrigger, dan lucide-react.
+TypeScript, Tailwind CSS v4, Motion, Lenis, dan lucide-react.
 
 **Dokumentasi lengkap** (arsitektur, diagram, peta file, alur tema/i18n, panduan perubahan,
 changelog): [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md).
@@ -41,7 +41,7 @@ are correct. Any Next.js host works; Vercel is the project default.
   Navbar, Footer, command palette, cursor, dan scroll progress.
 - `app/page.tsx` — urutan section beranda; halaman studi kasus ada di `app/projects/[slug]`,
   halaman multimedia di `app/multimedia`.
-- `components/providers/` — Lenis/ScrollTrigger dan `SiteProvider` (locale, profil, `t()`).
+- `components/providers/` — Lenis dan `SiteProvider` (locale, profil, `t()`).
 - `components/sections/` — section sesuai urutan tampil.
 - `components/motion/` — scroll, parallax, reveal, cursor, magnetic, tilt, dan text effects.
 - `components/ui/` — command palette, scroll progress, dan lightbox.

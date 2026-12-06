@@ -7,20 +7,29 @@ export const pointerX = motionValue(0.5);
 export const pointerY = motionValue(0.5);
 
 if (typeof window !== "undefined") {
-  window.addEventListener("pointermove", (e) => {
-    cursorX.set(e.clientX);
-    cursorY.set(e.clientY);
-    pointerX.set(e.clientX / window.innerWidth);
-    pointerY.set(e.clientY / window.innerHeight);
-  }, { passive: true });
+  let queued = false;
+  let x = 0;
+  let y = 0;
+  // Coalesce to one update per frame: a 1000 Hz mouse would otherwise write four motion values 1000 times a second.
+  const flush = () => {
+    queued = false;
+    cursorX.set(x);
+    cursorY.set(y);
+    pointerX.set(x / window.innerWidth);
+    pointerY.set(y / window.innerHeight);
+  };
+  const track = (cx: number, cy: number) => {
+    x = cx;
+    y = cy;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(flush);
+  };
+  window.addEventListener("pointermove", (e) => track(e.clientX, e.clientY), { passive: true });
   // Fingers: pointermove is cancelled as soon as the page starts scrolling, so also read touches (passive = scrolling is never blocked).
   const touch = (e: TouchEvent) => {
     const t = e.touches[0];
-    if (!t) return;
-    cursorX.set(t.clientX);
-    cursorY.set(t.clientY);
-    pointerX.set(t.clientX / window.innerWidth);
-    pointerY.set(t.clientY / window.innerHeight);
+    if (t) track(t.clientX, t.clientY);
   };
   window.addEventListener("touchstart", touch, { passive: true });
   window.addEventListener("touchmove", touch, { passive: true });

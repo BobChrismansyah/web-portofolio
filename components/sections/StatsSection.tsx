@@ -1,14 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView } from "motion/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { animate, motion, useInView } from "motion/react";
 import { useSite } from "@/components/providers/SiteProvider";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { ScrambleText } from "@/components/motion/TextEffects";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
-gsap.registerPlugin(ScrollTrigger);
+const ease = [0.215, 0.61, 0.355, 1] as const;
 
 function Counter({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -25,23 +23,13 @@ function Counter({ value }: { value: number }) {
 }
 
 export function StatsSection() {
-  const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { profile, t } = useSite();
 
-  useEffect(() => {
-    if (reduce) return;
-    const ctx = gsap.context(() => {
-      gsap.from("[data-stat]", {
-        y: 30, opacity: 0, duration: 0.6, stagger: 0.08, ease: "power3.out",
-        scrollTrigger: { trigger: ref.current, start: "top 80%" },
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, [reduce]);
-
   return (
-    <section id="stats" ref={ref} className="mx-auto max-w-7xl px-6 py-24 md:py-32">
+    <motion.section id="stats" initial={reduce ? false : "hidden"} whileInView="show"
+      viewport={{ once: true, margin: "0px 0px -20% 0px" }}
+      className="mx-auto max-w-7xl px-6 py-24 md:py-32">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
           <p className="text-xs tracking-[0.3em] text-accent">03</p>
@@ -50,9 +38,14 @@ export function StatsSection() {
         <p className="max-w-sm text-sm text-muted">{t("statsDesc")}</p>
       </div>
 
-      <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
+      <motion.div variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+        className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4">
         {profile.stats.map((s, i) => (
-          <div key={s.label} data-stat>
+          <motion.div key={s.label}
+            variants={{
+              hidden: reduce ? {} : { opacity: 0, y: 30 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
+            }}>
             <TiltCard className="h-full rounded-2xl border border-line bg-surface p-6">
               <p className="text-[11px] tracking-[0.25em] text-muted">{String(i + 1).padStart(2, "0")}</p>
               <p className="mt-8 font-display text-4xl font-bold text-accent md:text-5xl">
@@ -60,9 +53,9 @@ export function StatsSection() {
               </p>
               <p className="mt-2 text-sm text-muted">{s.label}</p>
             </TiltCard>
-          </div>
+          </motion.div>
         ))}
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   );
 }

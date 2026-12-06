@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { cursorX, cursorY } from "@/lib/pointer";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
@@ -80,42 +81,57 @@ export function HeroShader() {
       resize();
 
       const target = new Vec2(0.5, 0.5), current = new Vec2(0.5, 0.5);
-      const aim = (x: number, y: number) => {
+      const aim = () => {
         const r = host.getBoundingClientRect();
-        target.set((x - r.left) / r.width, 1 - (y - r.top) / r.height);
+        target.set((cursorX.get() - r.left) / r.width, 1 - (cursorY.get() - r.top) / r.height);
       };
-      const onMove = (e: PointerEvent) => aim(e.clientX, e.clientY);
-      const onTouch = (e: TouchEvent) => { const t = e.touches[0]; if (t) aim(t.clientX, t.clientY); };
-      window.addEventListener("pointermove", onMove, { passive: true });
-      window.addEventListener("touchstart", onTouch, { passive: true });
-      window.addEventListener("touchmove", onTouch, { passive: true });
+      const offX = cursorX.on("change", aim);
+      const offY = cursorY.on("change", aim);
       const onTheme = () => { theme = read(); program.uniforms.uAccent.value = theme.color; program.uniforms.uStrength.value = theme.strength; };
       window.addEventListener("themechange", onTheme);
 
-      let visible = true, raf = 0, last = 0;
-      const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
-      io.observe(host);
+      let visible = false, raf = 0, last = 0, running = false;
       const frameGap = coarse ? 1000 / 30 : 1000 / 60;
       const loop = (now: number) => {
+        raf = 0;
+        if (!visible || document.hidden) return;
+        if (now - last >= frameGap) {
+          last = now;
+          current.x += (target.x - current.x) * 0.07;
+          current.y += (target.y - current.y) * 0.07;
+          program.uniforms.uTime.value = now / 1000;
+          program.uniforms.uPointer.value.set(current.x, current.y);
+          renderer.render({ scene: mesh });
+          if (!running) { running = true; host.dataset.shader = "running"; }
+        }
         raf = requestAnimationFrame(loop);
-        if (!visible || document.hidden || now - last < frameGap) return;
-        last = now;
-        current.x += (target.x - current.x) * 0.07;
-        current.y += (target.y - current.y) * 0.07;
-        program.uniforms.uTime.value = now / 1000;
-        program.uniforms.uPointer.value.set(current.x, current.y);
-        renderer.render({ scene: mesh });
-        host.dataset.shader = "running";
       };
-      raf = requestAnimationFrame(loop);
+      const start = () => {
+        if (raf || document.hidden || !visible) return;
+        raf = requestAnimationFrame(loop);
+      };
+      const stop = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        if (running) { running = false; host.dataset.shader = "paused"; }
+      };
+      const io = new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible) start();
+        else stop();
+      });
+      const onVisibility = () => { if (document.hidden) stop(); else start(); };
+      document.addEventListener("visibilitychange", onVisibility);
+      io.observe(host);
 
-      const onLost = (e: Event) => { e.preventDefault(); cancelAnimationFrame(raf); };
+      const onLost = (e: Event) => { e.preventDefault(); stop(); };
       gl.canvas.addEventListener("webglcontextlost", onLost);
 
       cleanup = () => {
-        cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
-        window.removeEventListener("pointermove", onMove); window.removeEventListener("touchstart", onTouch);
-        window.removeEventListener("touchmove", onTouch); window.removeEventListener("themechange", onTheme);
+        stop(); io.disconnect(); ro.disconnect();
+        offX(); offY();
+        window.removeEventListener("themechange", onTheme);
+        document.removeEventListener("visibilitychange", onVisibility);
         gl.canvas.removeEventListener("webglcontextlost", onLost);
         gl.getExtension("WEBGL_lose_context")?.loseContext();
         gl.canvas.remove();

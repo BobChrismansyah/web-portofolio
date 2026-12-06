@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import { motion, useAnimationFrame, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
+import { motion, useAnimationFrame, useInView, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 import { useSite } from "@/components/providers/SiteProvider";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -11,6 +11,8 @@ const wrap = (min: number, max: number, v: number) => ((((v - min) % (max - min)
 export function SkillMarquee() {
   const { profile } = useSite();
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0 });
   const base = useMotionValue(0);
   const dir = useRef(-1);
   const { scrollY } = useScroll();
@@ -19,7 +21,7 @@ export function SkillMarquee() {
   const x = useTransform(base, (v) => `${wrap(-50, 0, v)}%`);
 
   useAnimationFrame((_, delta) => {
-    if (reduce) return;
+    if (reduce || !inView) return;
     const b = boost.get();
     if (b > 0.2) dir.current = -1; else if (b < -0.2) dir.current = 1; // scrolling down = left, up = right
     const speed = 1.4 * (1 + Math.abs(b)); // % of one strip per second
@@ -38,7 +40,7 @@ export function SkillMarquee() {
     </ul>
   );
   return (
-    <div data-skill-marquee className="overflow-hidden border-y border-line py-5 md:py-7" aria-label={words.join(", ")}>
+    <div ref={ref} data-skill-marquee className="overflow-hidden border-y border-line py-5 md:py-7" aria-label={words.join(", ")}>
       <motion.div style={{ x }} className="flex w-max">{row(false)}{row(true)}</motion.div>
     </div>
   );
